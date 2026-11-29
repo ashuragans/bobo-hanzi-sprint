@@ -182,8 +182,20 @@ const PA = [{ h: ['坐', '飛機'], en: 'flying' }, { h: ['狗'], en: 'dogs' }, 
 const KG = [{ h: ['門'], on: 'open the door', off: 'close the door' }, { h: ['窗戶'], on: 'open the window', off: 'close the window' }, { h: ['燈'], on: 'turn on the light', off: 'turn off the light' },
   { h: ['電視'], on: 'turn on the TV', off: 'turn off the TV' }];
 const OC = [{ h: ['開'], on: 1 }, { h: ['關'], on: 0 }];
+/* Lessons 9–12 */
+const CDT = [{ a: ['八點'], b: ['十二點'], v: ['上課'], en: 'have class from 8 to 12', en3: 'has class from 8 to 12' }, { a: ['九點'], b: ['五點'], v: ['上班'], en: 'work from 9 to 5', en3: 'works from 9 to 5' },
+  { a: ['四點'], b: ['六點'], v: ['在', '麵包店', '工作'], en: 'work at the bakery from 4 to 6', en3: 'works at the bakery from 4 to 6' }, { a: ['七點'], b: ['九點'], v: ['念書'], en: 'study from 7 to 9', en3: 'studies from 7 to 9' },
+  { a: ['星期一'], b: ['星期五'], v: ['上課'], en: 'have class from Monday to Friday', en3: 'has class from Monday to Friday' }, { a: ['一點'], b: ['三點'], v: ['休息'], en: 'rest from 1 to 3', en3: 'rests from 1 to 3' }];
+const NENG = [{ h: ['來', '上課'], en: 'come to class' }, { h: ['去', '游泳'], en: 'go swimming' }, { h: ['喝', '咖啡'], en: 'drink coffee' }, { h: ['跟', '你', '去', '看', '電影'], en: 'go to the movies with you' }, { h: ['打', '籃球'], en: 'play basketball' }];
+const WEAR = [{ h: ['帽子'], v: '戴', en: 'a hat' }, { h: ['眼鏡'], v: '戴', en: 'glasses' }, { h: ['口罩'], v: '戴', en: 'a mask' }, { h: ['手錶'], v: '戴', en: 'a watch' },
+  { h: ['外套'], v: '穿', en: 'a coat' }, { h: ['裙子'], v: '穿', en: 'a skirt' }, { h: ['毛衣'], v: '穿', en: 'a sweater' }, { h: ['鞋子'], v: '穿', en: 'shoes' },
+  { h: ['雨傘'], v: '帶', en: 'an umbrella' }, { h: ['手機'], v: '帶', en: 'a phone' }, { h: ['錢包'], v: '帶', en: 'a wallet' }];
+const NOTYET = [{ h: ['吃', '晚飯'], en: 'had dinner' }, { h: ['寫', '功課'], en: 'done the homework' }, { h: ['看', '那', '部', '電影'], en: 'seen that movie' }, { h: ['決定'], en: 'decided' }, { h: ['畢業'], en: 'graduated' }, { h: ['回', '家'], en: 'gone home' }];
+const JOB = [{ h: ['醫生'], en: 'a doctor', pl: 'doctors' }, { h: ['護理師'], en: 'a nurse', pl: 'nurses' }, { h: ['老師'], en: 'a teacher', pl: 'teachers' }, { h: ['記者'], en: 'a reporter', pl: 'reporters' }, { h: ['老闆'], en: 'a boss', pl: 'bosses' }, { h: ['警察'], en: 'a police officer', pl: 'police officers' }];
+const YONG = [{ h: ['電腦'], v: ['寫', '報告'], en: 'write reports on a computer', en3: 'writes reports on a computer' }, { h: ['手機'], v: ['查', '資料'], en: 'look things up on a phone', en3: 'looks things up on a phone' },
+  { h: ['筷子'], v: ['吃飯'], en: 'eat with chopsticks', en3: 'eats with chopsticks' }, { h: ['中文'], v: ['回答'], en: 'answer in Chinese', en3: 'answers in Chinese' }, { h: ['毛筆'], v: ['寫', '書法'], en: 'do calligraphy with a brush', en3: 'does calligraphy with a brush' }];
 const POOLS = { s: SUBJ, a: ACTS, pl: PLACE, t: TIME, adj: ADJP, it: ITEM, num: NUM, too: TOO, d: DRINK, d2: DRINK, lc: LOCN, sp: SPOT, to: GIFT_TO, r: ROUT, r2: ROUT, top: TOPIC, op: OPINION, open: ORDER_OPEN, adv: ADV,
-  tr: TRANS, ds: DEST, fr: FROMP, ta: VOADJ, yy: YY, chg: CHG, hn: HN, hn2: HN2, cz: CAUSE, ky: KY, vv: VV, pa: PA, kg: KG, oc: OC };
+  tr: TRANS, ds: DEST, fr: FROMP, ta: VOADJ, yy: YY, chg: CHG, hn: HN, hn2: HN2, cz: CAUSE, ky: KY, vv: VV, pa: PA, kg: KG, oc: OC, cdt: CDT, ng: NENG, wr: WEAR, nv: NOTYET, job: JOB, yg: YONG };
 const MWPOOL = MWS_ALL.map(m => ({ h: [m], mw: m }));
 
 /* ---- templates: slots, validity, Chinese chunks, English, typical mistakes */
@@ -298,6 +310,19 @@ const TPL = [
     en: v => `${cap(v.s.en)} ${beOf(v.s)} afraid of ${v.pa.en}.`, bad: [v => [['怕'], v.s.h, v.pa.h], v => [v.s.h, v.pa.h, ['怕']]] },
   { id: 'kaiguan', L: 'L8', g: 'g_kai_guan', sl: ['oc', 'kg'], ok: () => true, zh: v => [['請'], v.oc.h, v.kg.h], end: '。',
     en: v => `Please ${v.oc.on ? v.kg.on : v.kg.off}.`, bad: [v => [['請'], v.kg.h, v.oc.h]] },
+  // ---- Lessons 9–12: school, being sick, meeting people, work
+  { id: 'congdaot', bk: [['fw', '從', ['從'], ['在', '離', '跟']]], L: 'L9', g: 'g_cong_dao_time', sl: ['s', 'cdt'], ok: () => true, zh: v => [v.s.h, ['從'], v.cdt.a, ['到'], v.cdt.b, v.cdt.v], end: '。',
+    en: v => `${cap(v.s.en)} ${v.s.p3 ? v.cdt.en3 : v.cdt.en}.`, bad: [v => [v.s.h, v.cdt.v, ['從'], v.cdt.a, ['到'], v.cdt.b], v => [['從'], v.cdt.a, ['到'], v.cdt.b, v.s.h, v.cdt.v]] },
+  { id: 'neng', L: 'L9', g: 'g_neng', sl: ['s', 'ng'], ok: () => true, zh: v => [v.s.h, ['今天'], ['不', '能'], v.ng.h], end: '。',
+    en: v => `${cap(v.s.en)} can't ${v.ng.en} today.`, bad: [v => [v.s.h, ['不', '能'], ['今天'], v.ng.h], v => [v.s.h, ['今天'], v.ng.h, ['不', '能']]] },
+  ...['戴', '穿', '帶'].map(vb => ({ id: 'wear' + vb, bk: [['fw', vb, [vb], ['戴', '穿', '帶', '用'].filter(x => x !== vb).slice(0, 3)]], L: 'L10', g: 'g_dai_chuan', sl: ['s', 'wr'], ok: v => v.wr.v === vb,
+    zh: v => [v.s.h, ['今天'], [vb], v.wr.h], end: '。', en: v => `${cap(v.s.en)} ${beOf(v.s)} ${vb === '帶' ? 'taking' : 'wearing'} ${v.wr.en} today.`, bad: [v => [v.s.h, [vb], v.wr.h, ['今天']], v => [v.s.h, ['今天'], v.wr.h, [vb]]] })),
+  { id: 'haimei', bk: [['fw', '還沒', ['還沒'], ['已經', '很', '太']]], L: 'L11', g: 'g_mei_haimei', sl: ['s', 'nv'], ok: () => true, zh: v => [v.s.h, ['還沒'], v.nv.h], end: '。',
+    en: v => `${cap(v.s.en)} ${v.s.p3 ? "hasn't" : "haven't"} ${v.nv.en} yet.`, bad: [v => [v.s.h, v.nv.h, ['還沒']], v => [['還沒'], v.s.h, v.nv.h]] },
+  { id: 'dang', bk: [['fw', '當', ['當'], ['對', '給', '用']]], L: 'L12', g: 'g_dang', sl: ['s', 'job'], ok: () => true, zh: v => [v.s.h, ['以後'], ['想'], ['當'], v.job.h], end: '。',
+    en: v => `${cap(v.s.en)} ${v.s.p3 ? 'wants' : 'want'} to be ${v.s.pl ? v.job.pl : v.job.en} later.`, bad: [v => [v.s.h, ['想'], ['當'], v.job.h, ['以後']], v => [v.s.h, ['以後'], ['當'], ['想'], v.job.h]] },
+  { id: 'yong', bk: [['fw', '用', ['用'], ['給', '對', '跟']]], L: 'L12', g: 'g_yong_prep', sl: ['s', 'yg'], ok: () => true, zh: v => [v.s.h, ['用'], v.yg.h, v.yg.v], end: '。',
+    en: v => `${cap(v.s.en)} ${v.s.p3 ? v.yg.en3 : v.yg.en}.`, bad: [v => [v.s.h, v.yg.v, ['用'], v.yg.h]] },
 ];
 const TMAP = Object.fromEntries(TPL.map(t => [t.id, t]));
 /* measure words that also fit a noun (一瓶果汁 as well as 一杯果汁) are never shown as mistakes */
@@ -314,7 +339,7 @@ const MNP = [{ h: ['好'] }, { h: ['快'] }, { h: ['慢'] }, { h: ['漂亮'] }, 
 const poolOf = (name) => name === 'hr' ? HOURS : name === 'pr' ? PR : name === 'mn' ? MNP : POOLS[name];
 
 /* ---- lesson level of a word: words a learner has met are always allowed */
-const LIDX = { L0: 0, L1: 1, L2: 2, L3: 3, L4: 4, L5: 5, L6: 6, L7: 7, L8: 8 }, LMAX = Math.max(...Object.values(LIDX));
+const LIDX = { L0: 0, L1: 1, L2: 2, L3: 3, L4: 4, L5: 5, L6: 6, L7: 7, L8: 8, L9: 9, L10: 10, L11: 11, L12: 12 }, LMAX = Math.max(...Object.values(LIDX));
 const wordLevel = h => { const w = H2W[h]; if (!w) return 0; const ls = w.ls.filter(l => l in LIDX).map(l => LIDX[l]); return ls.length ? Math.min(...ls) : (w.lv === 1 ? 3 : w.lv === 2 ? 5 : 0); };
 const entryWords = e => [].concat(e.h || [], e.mw ? [e.mw] : []).filter(x => typeof x === 'string' && HAN.test(x));
 function entryOK(e, maxL) {

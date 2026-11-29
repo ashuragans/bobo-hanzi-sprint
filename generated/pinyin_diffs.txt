@@ -75,3 +75,24 @@ tone	下星期	xià xīngqí	xiàxīngqī
 LETTERS	長褲	chángkù	zhǎngkù
 tone	包包	bāobao	bāobāo
 tone	試試看	shìshi kàn	shìshìkàn
+tone	期中考	qízhōngkǎo	qīzhōngkǎo
+tone	期末考	qímòkǎo	qīmòkǎo
+tone	學期	xuéqí	xuéqī
+tone	上學期	shàng xuéqí	shàngxuéqī
+tone	下學期	xià xuéqí	xiàxuéqī
+tone	請假	qǐngjià	qǐngjiǎ
+tone	假期	jiàqí	jiàqī
+tone	手指頭	shǒuzhǐtou	shǒuzhǐtóu
+tone	不舒服	bù shūfu	bùshūfú
+tone	不用	búyòng	bùyòng
+tone	不必	búbì	bùbì
+LETTERS	乾季	gānjì	qiánjì
+tone	不夠	búgòu	bùgòu
+tone	教書	jiāoshū	jiàoshū
+tone	不但	búdàn	bùdàn
+tone	一邊	yìbiān	yībiān
+tone	消息	xiāoxí	xiāoxī
+tone	換衣服	huàn yīfu	huànyīfú
+tone	吹頭髮	chuī tóufǎ	chuītóufà
+tone	種花	zhònghuā	zhǒnghuā
+LETTERS	還書	huánshū	háishū

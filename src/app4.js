@@ -209,7 +209,7 @@ function lessonQuiz(lid) {
   const qs = [];
   sampleN(ws, 6).forEach((w, i) => qs.push(qVocab(w, ['h2e', 'e2h', 'h2e', 'p2h', 'h2p', 'e2h'][i], ws)));
   sampleN(DRILLS.filter(d => L.grammar.includes(d.g)), 5).forEach(d => qs.push(qFromDrill(d)));
-  sampleN(DATA.reading.filter(r => r.text.startsWith(lid)), 2).forEach(r => qs.push(qReading(r)));
+  sampleN(DATA.reading.filter(r => r.text.startsWith(lid + '-')), 2).forEach(r => qs.push(qReading(r)));
   if (lid === 'L2') { qs.push(qClock()); qs.push(qDate()); }
   if (lid === 'L3') { qs.push(qMW()); qs.push(qPrice()); }
   if (lid === 'L4') { qs.push(qBigNum()); qs.push(qMW()); }

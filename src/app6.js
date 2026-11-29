@@ -21,6 +21,8 @@ function seqFor(tiles, ans) {
 function qBank(set, opt = {}) {
   let bank = set.bank.slice(), ans = set.ans;
   if (opt.shuffleBank) { bank = shuffle(bank); }
+  if (set.kind === 'clause') return { kind: 'bank', cat: 'reading', qtype: 'clause', clauses: true, label: set.sec || 'IV. Choose the right part for each blank', bank, lines: set.lines, ans,
+    prompt: '<div class="small muted">Each part is used once, and one part does not fit anywhere. Read the whole passage first.</div>', explainFor: k => '', after: null };
   const cat = set.kind === 'mw' ? 'money' : set.kind === 'opp' ? 'opp' : 'bank';
   const label = set.sec ? (/^[IVX]+\./.test(set.sec) ? set.sec : 'I. ' + set.sec) : (set.kind === 'cloze' ? 'Read and fill in the blanks' : 'I. ' + SEC1);
   return { kind: 'bank', cat, label, bank, lines: set.lines, ans, prompt: set.kind === 'cloze' ? '<div class="small muted">A short passage, like the reading part of your test.</div>' : '',
@@ -139,7 +141,7 @@ function teacherTest() {
   const weak = new Set(WL.filter(w => S.cards[w.k] && stageOf(w.k) <= 3).map(w => w.k));
   const score = b => b.bank.filter(h => H2W[h] && weak.has(H2W[h].k)).length + Math.random() * 2;
   const best = a => a.slice().sort((x, y) => score(y) - score(x));
-  const early = best(conv.filter(b => ['L1', 'L2', 'L3'].includes(b.L))), late = best(conv.filter(b => ['L4', 'L5', 'L6', 'L7', 'L8'].includes(b.L)));
+  const early = best(conv.filter(b => ['L1', 'L2', 'L3'].includes(b.L))), late = best(conv.filter(b => ['L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12'].includes(b.L)));
   const gb = genBank({ n: 6, prefer: [...weak] });
   [early[0], late[0], gb ? null : late[1]].filter(Boolean).forEach(b => qs.push(qBank(b, { shuffleBank: true })));
   if (gb) qs.push(genBankQ(gb, { num: 'I.' }));
@@ -173,11 +175,31 @@ function lastTest() {
 }
 function vTest(el) {
   const ms = S.mocks.slice().reverse();
-  const typeName = { teacher: '老師式考卷', last: '上次的考卷', mock: '模擬考', mid: '期中考', midstyle: '期中考式', u78: '第七、八課考試' };
+  const typeName = { teacher: '老師式考卷', last: '上次的考卷', mock: '模擬考', mid: '期中考', midstyle: '期中考式', u78: '第七、八課考試', u910: '第九、十課考試', u910r: '第九、十課考卷', u1112: '第十一、十二課考試', a2: 'TOCFL A2 模擬' };
   el.innerHTML = `<div class="stack"><div class="sec-head"><div><span class="eyebrow">考試 · Practice tests</span><h1>Practice the way your teacher tests</h1></div></div>
+    ${daysLeft() < 0 ? `<div class="page pad row" style="gap:10px;flex-wrap:wrap;align-items:center"><span>📅 Your test date has passed. When is the next one (第十一、十二課)?</span><input id="t_next" class="search" type="date" style="max-width:190px" aria-label="Next test date"></div>` : ''}
     <div class="grid2">
       <div class="page pad stack">
-        <div class="row" style="justify-content:space-between"><div class="han" style="font-size:2.4rem;line-height:1">第七、八課考試</div><span class="tag bonus">Test prep</span></div>
+        <div class="row" style="justify-content:space-between"><div class="han" style="font-size:2.4rem;line-height:1">第十一、十二課考試</div><span class="tag bonus">Next test</span></div>
+        <p class="muted">Lessons 11 and 12, in the format of your Lessons 9–10 test: listening (pick the picture, then pick the true sentence for a picture), word banks on the book's dialogues, and passages where you fill in parts of sentences. New questions every time.</p>
+        ${ttsOK() ? '' : '<p class="note">No Chinese voice on this device, so the listening part is skipped.</p>'}
+        <label class="row small"><input type="checkbox" id="u1112_short"> Short version (15 min)</label>
+        <div class="row"><button class="btn primary big" id="u1112_prac">${IC.play}Practice</button><button class="btn big" id="u1112_exam">${IC.test}Exam mode</button><button class="btn" data-go="cards" data-p='{"deck":"L1112"}'>${IC.cards}Words</button></div>
+      </div>
+      <div class="page pad stack">
+        <div class="row" style="justify-content:space-between"><div class="han" style="font-size:2.4rem;line-height:1">第九、十課考試</div><span class="tag">Your last test</span></div>
+        <p class="muted">Redo your Lessons 9–10 test: the reading part exactly as on the paper (three word banks, two passages), and the listening rebuilt from its pictures. Or take a new test on Lessons 9–10 in the same format.</p>
+        <div class="row"><button class="btn primary" id="u910_redo">${IC.redo}Redo the test</button><button class="btn" id="u910_new">${IC.play}New 9–10 test</button><button class="btn" data-go="cards" data-p='{"deck":"L910"}'>${IC.cards}Words</button></div>
+        <p class="tiny faint">Your teacher read the listening sentences aloud, so the ones here are our best guess from the pictures.</p>
+      </div>
+      <div class="page pad stack">
+        <div class="row" style="justify-content:space-between"><div class="han" style="font-size:2.4rem;line-height:1">TOCFL A2</div><span class="tag bonus">Course goal</span></div>
+        <p class="muted">A mock in the shape of the TOCFL Band A test: listening (pictures, picture + three sentences, short dialogues) and reading (picture → sentence, a passage, conjunctions and prepositions, notices, menus, messages and timetables). Words from Lessons 1–12 and Level 2 of the vocab table.</p>
+        <label class="row small"><input type="checkbox" id="a2_short"> Short version (20 min)</label>
+        <div class="row"><button class="btn primary big" id="a2_prac">${IC.play}Practice</button><button class="btn big" id="a2_exam">${IC.test}Exam (timed)</button><button class="btn" data-go="grammar" data-p='{"g":"g_a2_suiran"}'>${IC.lessons}A2 grammar</button></div>
+      </div>
+      <div class="page pad stack">
+        <div class="row" style="justify-content:space-between"><div class="han" style="font-size:2.4rem;line-height:1">第七、八課考試</div><span class="tag">Test prep</span></div>
         <p class="muted">Only Lessons 7 and 8, in your teacher's format: listening A/B/C, word banks, sentence order with numbers, grammar fill-ins, measure words, opposites, reading passages, dialogues, second halves and pictures. New questions every time.</p>
         <label class="row small"><input type="checkbox" id="u78_short"> Short version (20 min)</label>
         <div class="row"><button class="btn primary big" id="u78_prac">${IC.play}Practice</button><button class="btn big" id="u78_exam">${IC.test}Exam mode</button><button class="btn" data-go="cards" data-p='{"deck":"L78"}'>${IC.cards}Words</button></div>
@@ -213,13 +235,20 @@ function vTest(el) {
         <div class="row"><button class="btn" id="mt_go">${IC.play}Start the mixed mock test</button></div>
       </div>
       <div class="page pad stack"><h3>How your teacher tests</h3>
-        <div class="stack" style="gap:6px">${[['聽力', 'She reads a sentence, you pick picture A, B or C', 'lpic'], ['詞庫填空', 'Word bank A–K, fill the blanks in a dialogue', 'bank'], ['排句子', 'Numbered chunks → write the order (1/5/3/2/4)', 'order'], ['量詞', 'Measure-word bank: 本 張 枝 台 朵 個 種', 'mw'], ['反義詞', 'Opposite words: 貴 ↔ 便宜, 大 ↔ 小', 'opp'], ['看圖', 'Match pictures: verbs, fruits, drinks, adjectives', 'pics'], ['短文填空', 'A passage with a word bank A–N', 'passage'], ['選回答', 'Choose the reply to complete each dialogue', 'qa'], ['後半句', 'Choose the second half of each sentence', 'halves']]
+        <div class="stack" style="gap:6px">${[['聽力', 'She reads a sentence, you pick picture A, B or C', 'lpic'], ['聽力判斷', 'One picture, three sentences: pick the true one', 'l2'], ['課文詞庫', 'The book\'s dialogues with a word bank A–M', 'ubank'], ['選句子', 'A passage with sentence parts A–H (one extra)', 'clause'], ['詞庫填空', 'Word bank A–K, fill the blanks in a dialogue', 'bank'], ['排句子', 'Numbered chunks → write the order (1/5/3/2/4)', 'order'], ['量詞', 'Measure-word bank: 本 張 枝 台 朵 個 種', 'mw'], ['反義詞', 'Opposite words: 貴 ↔ 便宜, 大 ↔ 小', 'opp'], ['看圖', 'Match pictures: verbs, fruits, drinks, adjectives', 'pics'], ['短文填空', 'A passage with a word bank A–N', 'passage'], ['選回答', 'Choose the reply to complete each dialogue', 'qa'], ['後半句', 'Choose the second half of each sentence', 'halves']]
           .map(([zh, d, id]) => `<button class="gitem" data-drillgo="${id}"><span class="han" style="font-size:1.3rem;min-width:4.2em">${zh}</span><span class="small muted" style="text-align:left">${d}</span></button>`).join('')}</div></div>
     </div>
     <div class="page pad stack"><h3>Past results</h3>${ms.length ? `<div class="stack" style="gap:8px">${ms.slice(0, 10).map(m => `<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="small muted nums" style="min-width:150px">${m.date} · <span class="han">${typeName[m.type] || '模擬考'}</span></span><div class="bar ${m.pct < 60 ? 'seal' : m.pct < 80 ? 'gold' : ''}" style="flex:1;margin:0 12px"><i style="width:${m.pct}%"></i></div><b class="nums">${m.pct}%</b></div>`).join('')}</div>` : '<p class="muted">No tests yet. Redo the last test first, then try a teacher-style test.</p>'}</div></div>`;
   $('#tt_prac', el).onclick = () => runQuiz({ title: 'Teacher-style test', mock: true, type: 'teacher', qs: teacherTest(), back: () => go('test') });
   $('#tt_exam', el).onclick = () => runQuiz({ title: 'Teacher-style test (exam)', exam: true, mock: true, type: 'teacher', qs: teacherTest(), back: () => go('test') });
   $('#lt_go', el).onclick = () => runQuiz({ title: 'Your last test', mock: true, type: 'last', qs: lastTest(), back: () => go('test') });
+  if ($('#t_next', el)) $('#t_next', el).onchange = e => { if (e.target.value) { S.testDate = e.target.value; save(); hud(); toast('Test date saved — reviews will be timed for it'); go('test'); } };
+  const u1112Go = exam => runQuiz({ title: exam ? '第十一、十二課考試 (exam)' : '第十一、十二課考試', exam, mock: true, type: 'u1112', qs: unitTest2(['L11', 'L12'], { short: $('#u1112_short', el).checked }), back: () => go('test') });
+  $('#u1112_prac', el).onclick = () => u1112Go(false); $('#u1112_exam', el).onclick = () => u1112Go(true);
+  $('#u910_redo', el).onclick = () => runQuiz({ title: '第九、十課考卷', mock: true, type: 'u910r', qs: t910Test(), back: () => go('test') });
+  $('#u910_new', el).onclick = () => runQuiz({ title: '第九、十課考試', mock: true, type: 'u910', qs: unitTest2(['L9', 'L10']), back: () => go('test') });
+  const a2Go = exam => { const short = $('#a2_short', el).checked; runQuiz({ title: exam ? 'TOCFL A2 模擬 (exam)' : 'TOCFL A2 模擬', exam, mock: true, type: 'a2', minutes: exam ? (short ? 20 : 45) : 0, qs: a2Test({ short }), back: () => go('test') }); };
+  $('#a2_prac', el).onclick = () => a2Go(false); $('#a2_exam', el).onclick = () => a2Go(true);
   const u78Go = exam => runQuiz({ title: exam ? '第七、八課考試 (exam)' : '第七、八課考試', exam, mock: true, type: 'u78', qs: unitTest(['L7', 'L8'], { short: $('#u78_short', el).checked }), back: () => go('test') });
   $('#u78_prac', el).onclick = () => u78Go(false); $('#u78_exam', el).onclick = () => u78Go(true);
   const msGo = exam => runQuiz({ title: exam ? '期中考式考卷 (exam)' : '期中考式考卷', exam, mock: true, type: 'midstyle', qs: midStyleTest({ short: $('#ms_short', el).checked }), back: () => go('test') });

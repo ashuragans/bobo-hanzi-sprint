@@ -1,7 +1,14 @@
 # 波波中文 · Bobo Hanzi Sprint
 
-A game for learning Traditional Chinese: 時代華語 1, Lessons 1–8, the teacher's TOCFL vocabulary table (804 words),
+A game for learning Traditional Chinese: 時代華語 1, Lessons 1–12, the teacher's TOCFL vocabulary table (804 words),
 writing practice, listening, and teacher-style tests, with an adaptive Smart review that notices what you still mix up.
+
+**Tests** (考試 tab): the Lessons 11–12 test in the format of the Lessons 9–10 test (listening with pictures, a picture with
+three spoken sentences, word banks on the book's dialogues, passages with sentence parts), a redo of the real Lessons 9–10
+test, and a **TOCFL A2** mock (the course goal) with the conjunction and preposition drills from the class sheets.
+
+**Voice:** Settings ⚙️ → Chinese voice lists the voices on your device, best first, with a ▶ sample. On an iPhone, get the
+natural 美佳 voice: Settings → Accessibility → Spoken Content → Voices → Chinese (Taiwan) → Meijia (Enhanced or Premium).
 
 **打字 Type the pinyin** (its own tab): flashcards where you type each word's pinyin with its tones (`ma3` turns into `mǎ`,
 or tap a tone key), from the characters, the sound or the meaning. New words are copied once, mistakes are typed again

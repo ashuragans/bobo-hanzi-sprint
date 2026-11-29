@@ -466,3 +466,159 @@ L8|女生|nǚshēng|N|girl
 L8|男生|nánshēng|N|boy
 L8|雜誌|zázhì|N|magazine; M: 本
 L8|舊|jiù|Vs|old; used
+L9|句子|jùzi|N|sentence; M: 個
+L9|意思|yìsi|N|meaning
+L9|懂|dǒng|Vst|to understand
+L9|教|jiāo|V|to teach
+L9|真的|zhēnde|Adv|really; truly
+L9|問|wèn|V|to ask (a question)
+L9|非常|fēicháng|Adv|very
+L9|聰明|cōngmíng|Vs|smart
+L9|那麼|nàme|Conj|then
+L9|在|zài|Adv|in the process of doing something
+L9|書法|shūfǎ|N|calligraphy
+L9|毛筆|máobǐ|N|writing brush; M: 枝
+L9|宿舍|sùshè|N|dorm; dormitory
+L9|功課|gōngkè|N|homework
+L9|作業|zuòyè|N|homework
+L9|再|zài|Adv|then (in "first…, then…")
+L9|對面|duìmiàn|N|across from
+L9|中間|zhōngjiān|N|among; between; middle
+L9|教室|jiàoshì|N|classroom; M: 間
+L9|能|néng|Vaux|can; to be able to
+L9|用|yòng|V|to use
+L9|班|bān|N|class
+L9|禮拜|lǐbài|N|week
+L9|語言|yǔyán|N|language; M: 種/國
+L9|別的|biéde|Det|other; else
+L9|別人|biérén|N|others
+L9|比較|bǐjiào|Adv|relatively; comparatively
+L9|也許|yěxǔ|Adv|maybe; perhaps
+L9|希望|xīwàng|Vst|to hope
+L9|期中考|qízhōngkǎo|N|midterm test
+L9|語言交換|yǔyán jiāohuàn|N|language exchange
+L9|學期|xuéqí|N|semester
+L9|開始|kāishǐ|Vp|to start; to begin
+L9|華語|Huáyǔ|N|Chinese language
+L9|寫|xiě|V|to write
+L9|練習|liànxí|V|to practice
+L9|日文|Rìwén|N|Japanese language
+L9|讀書|dúshū|V-sep|to study
+L9|讀|dú|V|to study
+L9|進步|jìnbù|Vp|to improve
+L9|下|xià|Det|next
+L9|上|shàng|Det|last
+L9|緊張|jǐnzhāng|Vs|nervous
+L9|字|zì|N|character; M: 個
+L9|考試|kǎoshì|V-sep/N|to test; quiz; exam
+L9|考|kǎo|V|to test; to quiz
+L10|感冒|gǎnmào|Vp|to catch a cold
+L10|請假|qǐngjià|V-sep|to ask for leave
+L10|發燒|fāshāo|Vp-sep|to have a fever
+L10|醫生|yīshēng|N|doctor
+L10|跟|gēn|Prep|(talking) to
+L10|醫院|yīyuàn|N|hospital
+L10|戴|dài|V|to wear (hat, glasses, accessories)
+L10|口罩|kǒuzhào|N|surgical mask
+L10|洗|xǐ|V|to wash
+L10|手|shǒu|N|hand
+L10|手指|shǒuzhǐ|N|finger
+L10|健康|jiànkāng|N/Vs|health; healthy
+L10|生病|shēngbìng|Vp-sep|to get sick
+L10|注意|zhùyì|Vst|to notice; to pay attention to
+L10|對|duì|Vs|correct; right
+L10|多|duō|Adv|to do more
+L10|少|shǎo|Adv|to do less
+L10|身體|shēntǐ|N|body
+L10|帶|dài|V|to bring; to take
+L10|蘋果|píngguǒ|N|apple
+L10|香蕉|xiāngjiāo|N|banana
+L10|咳嗽|késòu|Vi|to cough
+L10|頭|tóu|N|head
+L10|頭髮|tóufǎ|N|hair
+L10|痛|tòng|Vs|painful
+L10|鼻子|bízi|N|nose
+L10|嘴巴|zuǐba|N|mouth
+L10|臉|liǎn|N|face
+L10|耳朵|ěrduo|N|ears
+L10|眼睛|yǎnjīng|N|eyes
+L10|眼鏡|yǎnjìng|N|glasses
+L10|肚子|dùzi|N|belly
+L10|乾淨|gānjìng|Vs|clean
+L10|需要|xūyào|Vst/Vaux|to need; to need to do something
+L10|藥|yào|N|medications
+L10|會|huì|Vaux|will; to be going to
+L10|記得|jìdé|Vst|to remember
+L10|要是|yàoshì|Conj|if
+L10|如果|rúguǒ|Conj|if
+L10|就|jiù|Conj|then
+L10|不舒服|bù shūfu||sick; not feeling well
+L10|打電話|dǎ diànhuà|Vi|to make a phone call
+L10|接電話|jiē diànhuà|Vi|to answer a phone
+L10|電話|diànhuà|N|telephone
+L10|號碼|hàomǎ|N|number
+L10|擔心|dānxīn|Vst|to worry
+L10|告訴|gàosù|V|to tell
+L10|忘記|wàngjì|Vpt|to forget
+L10|好了|hǎo le||getting well
+L11|認識|rènshi|Vpt|to get to know someone
+L11|了|le|Ptc|verbal particle indicating a completed action
+L11|已經|yǐjīng|Adv|already
+L11|卡片|kǎpiàn|N|card; M: 張
+L11|看到|kàndào|V|to see (by chance)
+L11|文章|wénzhāng|N|article
+L11|然後|ránhòu|Adv|afterward; and then
+L11|留言|liúyán|Vi|to leave a message
+L11|回答|huídá|V|to answer; to reply
+L11|聊天|liáotiān|V-sep|to chat
+L11|差不多|chàbùduō|Adv|about; approximately
+L11|聊|liáo|V|to chat
+L11|見面|jiànmiàn|V-sep|to meet
+L11|還沒|háiméi|Adv|not yet
+L11|還|hái|Adv|still
+L11|沒|méi|Adv|not (for a completed action)
+L11|決定|juédìng|Vp/N|to decide; decision
+L11|以前|yǐqián|N|in the past
+L11|以後|yǐhòu|N|in the future
+L11|經驗|jīngyàn|N|experience
+L11|這樣|zhèyàng|Vs|like this; this way
+L11|奇怪|qíguài|Vs|strange; odd
+L11|辦法|bànfǎ|N|method; way
+L11|幫忙|bāngmáng|V-sep|to help
+L11|打算|dǎsuàn|Vaux|to plan to
+L11|可能|kěnéng|Vaux|maybe; probably
+L11|約|yuē|V|to make an appointment
+L11|但是|dànshì|Conj|but
+L11|給|gěi|Prep|to
+L11|什麼時候|shénme shíhòu||when…?
+L11|網路|wǎnglù|N|the internet
+L11|菜單|càidān|N|menu
+L11|特別|tèbié|Vs|special; particular
+L11|點菜|diǎncài|V-sep|to order dishes
+L11|菜|cài|N|dish; M: 盤/道
+L11|盤子|pánzi|N|plate
+L11|照相|zhàoxiàng|V-sep|to take a photo
+L11|照相機|zhàoxiàngjī|N|camera
+L11|相片|xiàngpiàn|N|photo; M: 張
+L11|照片|zhàopiàn|N|photo; M: 張
+L11|心情|xīnqíng|N|mood
+L11|出去|chūqù|Vi|to go out
+L11|機會|jīhuì|N|chance
+L12|工作|gōngzuò|N/Vi|work; to work
+L12|怎麼|zěnme|Adv|how come?
+L12|參加|cānjiā|V|to participate in
+L12|當|dāng|Vst|to be (a job)
+L12|護理師|hùlǐshī|N|nurse
+L12|護士|hùshì|N|nurse
+L12|用|yòng|Prep|using; with
+L12|記者|jìzhě|N|reporter; correspondent
+L12|銀行|yínháng|N|bank
+L12|畢業|bìyè|Vp-sep|to graduate
+L12|以後|yǐhòu|N|after; afterward
+L12|以前|yǐqián|N|before; formerly
+L12|公司|gōngsī|N|company
+L12|老闆|lǎobǎn|N|boss; business owner
+L12|事情|shìqíng|N|affair; matter; event; M: 件
+L12|準時|zhǔnshí|Vs|on time
+L12|上班|shàngbān|V-sep|to go to work
+L12|下班|xiàbān|V-sep|to get off duty

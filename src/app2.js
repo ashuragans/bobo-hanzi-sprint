@@ -42,7 +42,7 @@ function shell() {
   $('#rail').innerHTML = VIEWS.map(v => `<button class="navbtn" data-go="${v.id}">${IC[v.id]}<span><span class="nz">${v.zh}</span><span class="ne">${v.en}</span></span></button>`).join('') +
     `<div class="rail-sub">${SUBVIEWS.map(v => `<button class="navbtn sub" data-go="${v.id}">${IC[v.id]}<span><span class="nz">${v.zh}</span><span class="ne">${v.en}</span></span></button>`).join('')}</div>` +
     `<button class="navbtn sub tutor-entry" data-tutor>${IC.chat}<span><span class="nz">問老師</span><span class="ne">Ask the tutor</span></span></button>` +
-    `<div class="rail-foot"><span class="rail-m">${mascotSVG({ mood: 'happy', size: 44 })}</span><span><b class="han" style="font-size:1.05rem">加油！</b><br>Lessons 1–8 of 時代華語 1 + the full vocab table.</span></div>`;
+    `<div class="rail-foot"><span class="rail-m">${mascotSVG({ mood: 'happy', size: 44 })}</span><span><b class="han" style="font-size:1.05rem">加油！</b><br>Lessons 1–12 of 時代華語 1 + the full vocab table.</span></div>`;
   $('#tabbar').innerHTML = VIEWS.map(v => `<button data-go="${v.id}" aria-label="${v.en}">${IC[v.id]}<span>${v.zh}</span></button>`).join('');
   $('#brandM').innerHTML = mascotSVG({ mood: 'happy', size: 30 });
   $('#streakIc').innerHTML = FLAME; $('#pearlIc').innerHTML = PEARL;
@@ -174,14 +174,35 @@ function drawer(title, body, foot = '') {
   document.body.append(sc, d);
   return d;
 }
+/* ---- the Chinese voice: a list of the good voices on this device, with a sample, and how to add a natural one */
+const voiceLang = v => /TW|Hant/i.test(v.lang) || /臺灣|台灣|taiwan/i.test(v.name) ? '台灣 Taiwan' : /CN|Hans/i.test(v.lang) ? '大陸 Mainland' : v.lang;
+function voiceListHTML() {
+  if (!VOICES.length) return '';
+  const good = VOICES.filter(v => voiceRank(v) > 5), list = (good.length ? good : VOICES).slice(0, 8);
+  if (S.set.voice && !list.some(v => v.voiceURI === S.set.voice)) { const mine = VOICES.find(v => v.voiceURI === S.set.voice); if (mine) list.push(mine); }
+  const row = (uri, name, sub, on) => `<div class="vrow"><button class="vpick" data-vu="${esc(uri)}" aria-pressed="${on}"><span class="vname">${esc(name)}</span><span class="vsub">${esc(sub)}</span></button>${uri ? `<button class="playbtn sm" data-vt="${esc(uri)}" aria-label="Hear ${esc(name)}">${IC.sound}</button>` : ''}</div>`;
+  return row('', 'Auto', `The best voice here: ${VOICES[0].name}`, !S.set.voice) + list.map(v => row(v.voiceURI, v.name, `${voiceLang(v)} · ${voiceQuality(v)}`, S.set.voice === v.voiceURI)).join('');
+}
+function voiceHelpHTML() {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mac = /Macintosh/.test(ua) && !ios;
+  const good = VOICES[0] && voiceQuality(VOICES[0]) !== 'Basic';
+  const steps = ios ? ['Open the iPhone <b>Settings</b> app → <b>Accessibility</b> → <b>Spoken Content</b> → <b>Voices</b>.', 'Choose <b>Chinese (Taiwan)</b> 中文（台灣）and tap <b>Meijia 美佳</b>.', 'Download <b>Meijia (Premium)</b> or <b>Meijia (Enhanced)</b> (100–300 MB, use Wi‑Fi).', 'Close this page completely and open it again, then pick Meijia above and tap ▶ to hear it.', 'Skip Eddy, Flo, Grandma, Grandpa, Reed, Rocko, Sandy and Shelley: they are the robotic "fun" voices.']
+    : mac ? ['Open <b>System Settings</b> → <b>Accessibility</b> → <b>Spoken Content</b>.', 'Next to <b>System voice</b> choose <b>Manage Voices…</b> → <b>Chinese (Taiwan)</b> → tick <b>Meijia (Premium)</b> or <b>(Enhanced)</b>.', 'Reopen this page and pick Meijia above.']
+    : /Android/.test(ua) ? ['Open <b>Settings</b> → <b>System</b> → <b>Languages</b> → <b>Text-to-speech output</b>.', 'Choose <b>Speech Services by Google</b> → ⚙️ → <b>Install voice data</b> → <b>Chinese (Taiwan)</b> and download it.', 'Use this page in Chrome, then pick the Google voice above.']
+    : ['The most natural voices are in <b>Microsoft Edge</b>: open this page there and pick <b>Microsoft HsiaoChen Online (Natural)</b> or <b>HsiaoYu Online (Natural)</b>.', 'In Chrome, pick <b>Google 國語（臺灣）</b>.'];
+  return `<details class="vhelp" ${good ? '' : 'open'}><summary>${good ? 'How to get an even better voice' : 'Get a natural voice (recommended)'}</summary><ol class="small">${steps.map(s => `<li>${s}</li>`).join('')}</ol></details>`;
+}
+/* once: tell iPhone and Mac learners with only a basic voice how to get 美佳 */
+setTimeout(() => { try { const ua = navigator.userAgent; if (VOICES.length && voiceQuality(VOICES[0]) === 'Basic' && /iPhone|iPad|Macintosh/.test(ua) && !S.ui.vtip) { S.ui.vtip = 1; save(); toast('Tip: get the natural 美佳 Meijia voice — Settings ⚙️ → Chinese voice shows how'); } } catch (e) {} }, 5000);
 function openSettings() {
   const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join('')}</div>`;
   const d = drawer('Settings', `
     <div class="field"><label>Pronunciation guide above characters</label>${seg('s_ph', [['py', 'Pinyin'], ['zy', '注音 Zhuyin'], ['off', 'Hide']], S.set.ph)}
       <span class="small muted">Hide it when you want to test your reading.</span></div>
     <div class="field"><label>English under sentences</label>${seg('s_en', [[true, 'Show'], [false, 'Blur (tap to peek)']], S.set.en)}</div>
-    <div class="field"><label>Speaking speed</label>${seg('s_rate', [[0.65, 'Slow'], [0.85, 'Normal'], [1, 'Fast']], S.set.rate)}
-      <span class="small muted" id="voiceNote"></span></div>
+    <div class="field"><label>Chinese voice</label><div class="vlist" id="s_voice">${voiceListHTML()}</div>
+      <span class="small muted" id="voiceNote"></span>${voiceHelpHTML()}</div>
+    <div class="field"><label>Speaking speed</label>${seg('s_rate', [[0.65, 'Slow'], [0.85, 'Normal'], [1, 'Fast']], S.set.rate)}</div>
     <div class="field"><label>Sound effects</label>${seg('s_sfx', [[true, 'On'], [false, 'Off']], S.set.sfx)}</div>
     <div class="field"><label for="s_date">Test date</label><input id="s_date" class="search" type="date" value="${S.testDate}"></div>
     <div class="field"><label>Your progress</label><span class="small muted" id="syncState"></span>
@@ -192,7 +213,13 @@ function openSettings() {
   $('#s_date', d).onchange = e => { if (e.target.value) { S.testDate = e.target.value; save(); hud(); if (CUR === 'today' && !RUN) go('today'); } };
   const rb = $('#s_reset', d); let armed = false;
   rb.onclick = () => { if (!armed) { armed = true; rb.textContent = 'Tap again to erase everything'; rb.classList.add('seal'); rb.style.color = ''; return; } const keep = { testDate: S.testDate, set: S.set }; S = Object.assign(defState(), keep); save(); closeDrawer(); renderAll(); toast('Progress erased'); };
-  $('#voiceNote', d).textContent = !('speechSynthesis' in window) ? 'This browser cannot speak Chinese aloud.' : (voiceChecked && !VOICE) ? 'No Chinese voice found on this device, so audio may not work. On a phone or Chrome, a Chinese voice is usually built in.' : VOICE ? 'Voice: ' + VOICE.name : '';
+  const vNote = () => { $('#voiceNote', d).textContent = !('speechSynthesis' in window) ? 'This browser cannot speak Chinese aloud.' : (voiceChecked && !VOICE) ? 'No Chinese voice found on this device, so audio may not work. The steps below add one.' : VOICE ? `Now speaking: ${VOICE.name} · ${voiceLang(VOICE)} · ${voiceQuality(VOICE)}` : ''; };
+  const bindVoices = () => {
+    $$('[data-vu]', d).forEach(b => b.onclick = () => { S.set.voice = b.dataset.vu; save(); pickVoice(); $('#s_voice', d).innerHTML = voiceListHTML(); bindVoices(); vNote(); speak('你好，我是你的中文老師。'); });
+    $$('[data-vt]', d).forEach(b => b.onclick = () => { const v = VOICES.find(x => x.voiceURI === b.dataset.vt); speak('你好，我是你的中文老師。我們一起學中文吧！', null, v || null); });
+  };
+  bindVoices(); vNote();
+  if (!VOICES.length && 'speechSynthesis' in window) setTimeout(() => { pickVoice(); if (document.body.contains(d)) { $('#s_voice', d).innerHTML = voiceListHTML(); bindVoices(); vNote(); } }, 900);
   syncChip();
 }
 
@@ -233,6 +260,12 @@ const PLAN = [
   { day: 3, id: 'd3j', t: '第八課 這條裙子真好看: words + texts', d: 'Clothes, shopping, 高矮胖瘦, the department store.', go: ['cards', { deck: 'L8' }], m: () => fracDone(deckWords('L8'), w => seen(w.k)) },
   { day: 3, id: 'd3k', t: 'Grammar for 第八課: 好/難+V, 因為…所以…, 吧, VV看, 快要…了, 怕, 以前/以後', d: 'The newest points — practice each one twice.', go: ['grammar', { g: 'g_hao_nan' }], m: () => fracDone(gramOf(['L8']), g => (S.gd[g] || 0) >= 2) },
   { day: 3, id: 'd3l', t: 'Take the Lessons 7–8 test (第七、八課考試)', d: 'Your teacher\'s format, only Lessons 7 and 8. Aim for 80%+, then redo your mistakes.', go: ['test', {}], m: () => [Math.min(1, S.mocks.filter(m => m.type === 'u78' && m.pct >= 80).length), 1] },
+  { day: 3, id: 'd3m', t: '第九課 我的中文課 + 第十課 最近感冒的人很多: words + texts', d: 'School and studying, 能 / 會 / 可以, being sick, the body, the doctor.', go: ['cards', { deck: 'L910' }], m: () => fracDone(deckWords('L910'), w => seen(w.k)) },
+  { day: 3, id: 'd3n', t: 'Grammar for 第九、十課: 能, 比較, 從…到…, 跟, clause + 的, 多/少 V, 要是…就…, 穿/戴/帶', d: 'Practice each point twice.', go: ['grammar', { g: 'g_neng' }], m: () => fracDone(gramOf(['L9', 'L10']), g => (S.gd[g] || 0) >= 2) },
+  { day: 3, id: 'd3o', t: '第十一課 你們是怎麼認識的？+ 第十二課 你想做什麼工作？: words + texts', d: 'Meeting friends online, ordering food, jobs, part-time work.', go: ['cards', { deck: 'L1112' }], m: () => fracDone(deckWords('L1112'), w => seen(w.k)) },
+  { day: 3, id: 'd3p', t: 'Grammar for 第十一、十二課: 了, 沒/還沒, 是…的, 等…再…, 給, 再/又, 用, 當, 對, 過, 夠', d: 'Practice each point twice.', go: ['grammar', { g: 'g_le_done' }], m: () => fracDone(gramOf(['L11', 'L12']), g => (S.gd[g] || 0) >= 2) },
+  { day: 3, id: 'd3q', t: 'Take the Lessons 11–12 test (第十一、十二課考試)', d: 'Your teacher\'s new format: listening (pictures, then statements), dialogue word banks and passages. Aim for 80%+.', go: ['test', {}], m: () => [Math.min(1, S.mocks.filter(x => x.type === 'u1112').length), 1] },
+  { day: 3, id: 'd3s', t: 'TOCFL A2: conjunctions + prepositions, then the A2 mock', d: 'Your class aims at the TOCFL A2. Do the 連接詞 and 介系詞 drills, then one A2 mock test.', go: ['test', {}], m: () => [(Object.keys(G).some(g => G[g].a2 && (S.gd[g] || 0) >= 1) ? 1 : 0) + Math.min(1, S.mocks.filter(x => x.type === 'a2').length), 2] },
   { day: 3, id: 'd3c', t: 'Clear your weak words', d: 'Every word you missed comes back until you get it right.', go: ['cards', { deck: 'weak' }], m: () => { const n = deckWords('weak').length; return [n ? 0 : 1, 1]; } },
   { day: 3, id: 'd3d', t: 'Speed-sweep the vocab table, Level 1', d: 'Quick 4-choice rounds through the 401 words your teacher gave you.', go: ['cards', { deck: 'T1', mode: 'speed' }], m: () => fracDone(deckWords('T1'), w => seen(w.k)) },
   { day: 3, id: 'd3e', t: 'Look-alike characters and radicals', d: '買/賣, 午/牛, 未/末, 已/己… the classic test traps.', go: ['drills', {}], m: () => [Math.min(20, catTotal(['chars', 'radical'])), 20] },

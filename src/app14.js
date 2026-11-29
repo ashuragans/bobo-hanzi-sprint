@@ -110,6 +110,10 @@ function missQ(sig) {
   try {
     if (kind === 'dr') q = DRILLS[+key] ? qFromDrill(DRILLS[+key]) : null;
     else if (kind === 'rd') q = DATA.reading[+key] ? qReading(DATA.reading[+key]) : null;
+    else if (kind === 'l2') { const it = UT.listen2.find(x => x.s[0] === key); q = it && ttsOK() ? qListen2(it) : null; }
+    else if (kind === 'a2d') { const d = A2.dialogs.find(x => x.q === key); q = d && ttsOK() ? qA2Dialog(d) : null; }
+    else if (kind === 'a2r') { const [t, qi] = key.split('|'), r = A2.read.find(x => x.title === t); q = r && r.qs[+qi] ? qA2Read(r, +qi) : null; }
+    else if (kind === 'a2p') { const it = UT.listen2.find(x => x.s[0] === key); q = it ? qRead2(it) : null; }
     else if (kind === 'ord') { const o = TT.orders.concat(TT.last.orders).find(o => o.a[0] === key); q = o ? qOrderNum(o) : null; }
     else if (kind === 'qa') q = QA[+key] ? genChoiceSet(3, { with: QA[+key] })[0] : null;
     else if (kind === 'ch') {

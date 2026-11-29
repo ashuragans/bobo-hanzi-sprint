@@ -17,12 +17,16 @@ sys.path.insert(0, HERE)
 import content2  # adds Lessons 4–6 to the shared lists
 import content4  # adds Lesson 7
 import content5  # adds Lesson 8
+import content6  # adds Lessons 9–10
+import content7  # adds Lessons 11–12
 import content3
+import content9  # TOCFL A2: conjunctions, prepositions, A2-style dialogues and reading texts
+import content8  # the new unit-test format (Lessons 9–10 test) + practice sheets; adds to content3.CLOZE
 from content import LESSONS, PEOPLE, GRAMMAR, DRILLS, READING, ROUTINE
 # memory stories: each content module's `MNEMO += ...` makes a new string (content2 holds content's too), so join them all;
 # a character keeps its first story. content/mnemonics.txt comes first: it has picture stories that replace the ones in
 # content*.py that were only a definition, and a story for every other character on the site.
-MNEMO = "\n".join([open(os.path.join(HERE, "mnemonics.txt"), encoding="utf-8").read(), content2.MNEMO, content4.MNEMO, content5.MNEMO])
+MNEMO = "\n".join([open(os.path.join(HERE, "mnemonics.txt"), encoding="utf-8").read(), content2.MNEMO, content4.MNEMO, content5.MNEMO, content6.MNEMO, content7.MNEMO])
 from pypinyin import pinyin as _py, Style
 
 STROKE_DIR = os.environ.get("HWD_DIR") or os.path.join(ROOT, "node_modules", "hanzi-writer-data")
@@ -247,7 +251,7 @@ for L in LESSONS:
     for g in L["grammar"]:
         gl.setdefault(g, L["id"])
 for gid, g in GRAMMAR.items():
-    g_out[gid] = {"t": g["t"], "p": g["p"], "x": g["x"], "tip": g.get("tip", ""), "bonus": g.get("bonus", False), "later": g.get("later", False),
+    g_out[gid] = {"t": g["t"], "p": g["p"], "x": g["x"], "tip": g.get("tip", ""), "bonus": g.get("bonus", False), "later": g.get("later", False), "a2": g.get("a2", False),
                   "L": gl.get(gid, "B"),
                   "ex": [[tk(z), e] for z, e in g["ex"]],
                   "wr": g["wr"]}
@@ -384,7 +388,7 @@ def known(h):
     k = h if h in D else H2K.get(h)
     assert k, ("midterm-style word missing from the vocabulary", h)
     return k
-LORD = ["L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"]
+LORD = ["L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12"]
 def first_lesson(h):
     ls = [l for l in D[known(h)]["ls"] if l in LORD]
     return min(ls, key=LORD.index) if ls else None
@@ -435,6 +439,22 @@ tests = {"last": {"banks": [bank_set(s) for s in content3.LAST_BANKS], "orders":
          "banks": [bank_set(s) for s in content3.BANKS], "cloze": [bank_set(s) for s in content3.CLOZE], "opp": content3.OPPOSITES,
          "orders": [order_item(o) for o in content3.ORDERS], "pics": content3.NEW_PICS, "pic": content3.PIC,
          "mid": {"pics": content3.MID_PICS, "banks": [bank_set(s) for s in content3.MID_BANKS], "choice": content3.MID_CHOICE, "words": mid_words}, "style": style}
+# the unit tests in the teacher's new format: the real Lessons 9–10 test (as written) and new sets for Lessons 9–12
+for st in content8.U_BANKS:  # no giveaways in the new sets: an answer shows up nowhere else, not even inside another answer
+    text = "".join(t for _, t in st["lines"]); flat = [x for a in st["ans"] for x in (a if isinstance(a, list) else [a])]
+    for x in flat:
+        assert x not in text, ("giveaway: answer shows up in the dialogue", st["id"], x)
+        for y in flat: assert y == x or x not in y, ("giveaway: answer inside another answer", st["id"], x, y)
+for st in content8.T910_CLAUSES + content8.U_CLAUSES:
+    assert st["kind"] == "clause" and len(st["bank"]) > len(st["ans"]), ("a sentence-part bank needs one part that does not fit", st["id"])
+lesson_ids = {l["id"] for l in LESSONS}
+for it in content8.LISTEN2:
+    assert it["L"] in lesson_ids and len(it["s"]) == 3 and len(set(it["s"])) == 3, ("listening part 2 item", it)
+tests["a2"] = {"dialogs": content9.A2_DIALOGS, "read": content9.A2_READ}
+print("TOCFL A2:", sum(1 for g in GRAMMAR.values() if g.get("a2")), "grammar points,", sum(1 for d in DRILLS if d.get("set")), "drills,", len(content9.A2_DIALOGS), "dialogues,", len(content9.A2_READ), "reading texts")
+tests["unit"] = {"t910": {"banks": [bank_set(s) for s in content8.T910_BANKS], "clauses": [bank_set(s) for s in content8.T910_CLAUSES]},
+                 "banks": [bank_set(s) for s in content8.U_BANKS], "clauses": [bank_set(s) for s in content8.U_CLAUSES], "listen2": content8.LISTEN2}
+print("unit tests:", len(content8.U_BANKS), "dialogue banks,", len(content8.U_CLAUSES), "sentence-part passages,", len(content8.LISTEN2), "listening pictures")
 norm_py = lambda x: unicodedata.normalize("NFC", x.lower()).replace(" ", "").replace("'", "")
 book_py = {h: bp for h, bp in BOOK_PY.items() if h in H2K and norm_py(bp) != norm_py(D[H2K[h]]["p"])}
 print("book pinyin that differs from the vocab table:", len(book_py), "e.g.", list(book_py.items())[:6])

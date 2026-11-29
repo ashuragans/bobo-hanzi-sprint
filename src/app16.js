@@ -551,7 +551,7 @@ function typeGen(words, o = {}) {
     return wrap(tyQ(w, tyFace(w, o), o), w);
   };
 }
-const TY_DECKS = [['L78', '第七、八課', 'Lessons 7–8'], ['L7', '第七課', 'Lesson 7'], ['L8', '第八課', 'Lesson 8'], ['L16', '第一～六課', 'Lessons 1–6'],
+const TY_DECKS = [['L1112', '第十一、十二課', 'Lessons 11–12'], ['L910', '第九、十課', 'Lessons 9–10'], ['L78', '第七、八課', 'Lessons 7–8'], ['L7', '第七課', 'Lesson 7'], ['L8', '第八課', 'Lesson 8'], ['L16', '第一～六課', 'Lessons 1–6'],
   ['MID', '期中考', 'Midterm words'], ['T1', '詞表 1', 'Vocab table 1'], ['T2', '詞表 2', 'Vocab table 2'], ['weak', '錯題', 'Weak words']];
 /* the book's other spellings of a word get their own card in lesson decks (超級市場 next to 超市, 錶 next to 手錶);
    they share the word's key, so what you know about one counts for both */

@@ -50,7 +50,8 @@ async def main():
             # 0) an old save without the typing fields still loads, and a backup keeps them
             r = await p.evaluate("""(() => { const old = JSON.parse(JSON.stringify(S)); delete old.ty; delete old.tt; delete old.tc; delete old.set.ty; const n = normalize(old);
               const k = normalize(JSON.parse(JSON.stringify(Object.assign({}, S, { ty: { x: [1, 2, 3, 4] }, set: Object.assign({}, S.set, { ty: { deck: 'L7' } }) }))));
-              return { fresh: !!(n.ty && n.tt && n.tc && n.set.ty && n.set.ty.deck === 'L78' && n.set.ty.n === 15 && n.set.ty.live === 1 && n.set.ty.keys === 1 && n.set.ty.newN === -1 && n.set.ty.timer === 0), kept: k.ty.x[2] === 3 && k.set.ty.deck === 'L7' && k.set.ty.tones === 'strict' }; })()""")
+              const m = normalize(JSON.parse(JSON.stringify(Object.assign({}, S, { set: Object.assign({}, S.set, { ty: { deck: 'L78' } }) })))), m2 = normalize(JSON.parse(JSON.stringify(Object.assign({}, S, { set: Object.assign({}, S.set, { ty: { deck: 'L78', d2: 1 } }) }))));
+              return { fresh: !!(n.ty && n.tt && n.tc && n.set.ty && n.set.ty.deck === 'L1112' && n.set.ty.n === 15 && n.set.ty.live === 1 && n.set.ty.keys === 1 && n.set.ty.newN === -1 && n.set.ty.timer === 0), kept: k.ty.x[2] === 3 && k.set.ty.deck === 'L7' && k.set.ty.tones === 'strict' && m.set.ty.deck === 'L1112' && m2.set.ty.deck === 'L78' }; })()""")
             if not (r['fresh'] and r['kept']): errors.append(f'{tag} saved progress not repaired/kept: {r}')
             # 1) every word of the lessons can be typed, and the grader reads pinyin the way a learner types it
             r = await p.evaluate("""(() => { const ws = uniq(LES.flatMap(l => l.words)).map(k => W[k]).filter(w => [...w.h].every(c => HAN.test(c)));
@@ -75,7 +76,7 @@ async def main():
             await p.evaluate("go('type')"); await p.wait_for_timeout(400)
             if w < 920 and not await p.locator('#tabbar [data-go="type"]').count(): errors.append(f'{tag} no 打字 tab in the tab bar')
             if w >= 920 and not await p.locator('#rail [data-go="type"]').count(): errors.append(f'{tag} no 打字 entry in the side rail')
-            for sel in ['[data-tydeck="L78"][aria-pressed="true"]', '[data-tyface="mix"][aria-pressed="true"]', '#tyStart', '.ty-legend', '.ty-grid .ty-w']:
+            for sel in ['[data-tydeck="L1112"][aria-pressed="true"]', '[data-tyface="mix"][aria-pressed="true"]', '#tyStart', '.ty-legend', '.ty-grid .ty-w']:
                 if not await p.locator(sel).count(): errors.append(f'{tag} 打字 page is missing {sel}')
             n0 = await p.locator('.ty-w').count()
             if n0 > 48: errors.append(f'{tag} word grid shows {n0} words before "Show all"')
