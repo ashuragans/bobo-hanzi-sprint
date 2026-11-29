@@ -179,9 +179,10 @@ const voiceLang = v => /TW|Hant/i.test(v.lang) || /臺灣|台灣|taiwan/i.test(v
 function voiceListHTML() {
   if (!VOICES.length) return '';
   const good = VOICES.filter(v => voiceRank(v) > 5), list = (good.length ? good : VOICES).slice(0, 8);
-  if (S.set.voice && !list.some(v => v.voiceURI === S.set.voice)) { const mine = VOICES.find(v => v.voiceURI === S.set.voice); if (mine) list.push(mine); }
+  const isMine = v => !!S.set.voice && !!VOICE && voiceKey(v) === voiceKey(VOICE);
+  if (S.set.voice && VOICE && !list.some(isMine)) { const mine = VOICES.find(isMine); if (mine) list.push(mine); }
   const row = (uri, name, sub, on) => `<div class="vrow"><button class="vpick" data-vu="${esc(uri)}" aria-pressed="${on}"><span class="vname">${esc(name)}</span><span class="vsub">${esc(sub)}</span></button>${uri ? `<button class="playbtn sm" data-vt="${esc(uri)}" aria-label="Hear ${esc(name)}">${IC.sound}</button>` : ''}</div>`;
-  return row('', 'Auto', `The best voice here: ${VOICES[0].name}`, !S.set.voice) + list.map(v => row(v.voiceURI, v.name, `${voiceLang(v)} · ${voiceQuality(v)}`, S.set.voice === v.voiceURI)).join('');
+  return row('', 'Auto', `The best voice here: ${VOICES[0].name}`, !S.set.voice) + list.map(v => row(v.voiceURI, v.name, `${voiceLang(v)} · ${voiceQuality(v)}`, isMine(v))).join('');
 }
 function voiceHelpHTML() {
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mac = /Macintosh/.test(ua) && !ios;
@@ -212,7 +213,7 @@ function openSettings() {
   bindSeg('s_ph', 'ph', String); bindSeg('s_en', 'en', v => v === 'true'); bindSeg('s_rate', 'rate', Number); bindSeg('s_sfx', 'sfx', v => v === 'true');
   $('#s_date', d).onchange = e => { if (e.target.value) { S.testDate = e.target.value; save(); hud(); if (CUR === 'today' && !RUN) go('today'); } };
   const rb = $('#s_reset', d); let armed = false;
-  rb.onclick = () => { if (!armed) { armed = true; rb.textContent = 'Tap again to erase everything'; rb.classList.add('seal'); rb.style.color = ''; return; } const keep = { testDate: S.testDate, set: S.set }; S = Object.assign(defState(), keep); save(); closeDrawer(); renderAll(); toast('Progress erased'); };
+  rb.onclick = () => { if (!armed) { armed = true; rb.textContent = SY.id ? 'Tap again to erase everything, also on your synced devices' : 'Tap again to erase everything'; rb.classList.add('seal'); rb.style.color = ''; return; } const keep = { testDate: S.testDate, set: S.set }; S = Object.assign(defState(), keep); save(); closeDrawer(); renderAll(); toast('Progress erased'); };
   const vNote = () => { $('#voiceNote', d).textContent = !('speechSynthesis' in window) ? 'This browser cannot speak Chinese aloud.' : (voiceChecked && !VOICE) ? 'No Chinese voice found on this device, so audio may not work. The steps below add one.' : VOICE ? `Now speaking: ${VOICE.name} · ${voiceLang(VOICE)} · ${voiceQuality(VOICE)}` : ''; };
   const bindVoices = () => {
     $$('[data-vu]', d).forEach(b => b.onclick = () => { S.set.voice = b.dataset.vu; save(); pickVoice(); $('#s_voice', d).innerHTML = voiceListHTML(); bindVoices(); vNote(); speak('你好，我是你的中文老師。'); });

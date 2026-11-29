@@ -73,7 +73,7 @@ function normalize(s) {
 }
 let S = (() => { try { const r = localStorage.getItem(LS_KEY); if (r) return normalize(JSON.parse(r)); } catch (e) {} return defState(); })();
 function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
-function save() { S.updatedAt = Date.now(); saveLocal(); cloudPush(); }
+function save() { S.updatedAt = Date.now(); saveLocal(); cloudPush(); syncPush(); } // syncPush: device sync (app18)
 function loadCustom() {
   S.custom.forEach(([h, p, e], i) => {
     const k = 'my:' + h;
@@ -112,7 +112,7 @@ async function doPush() {
   CLOUD.busy = false; syncChip();
   if (CLOUD.pending) { CLOUD.pending = false; doPush(); }
 }
-function syncChip() { const el = $('#syncState'); if (el) el.textContent = CLOUD.state === 'on' ? 'Saved to your Claude account — works on every device.' : CLOUD.state === 'readonly' ? 'This copy is view-only, so progress stays in this browser.' : 'Progress is saved in this browser.'; }
+function syncChip() { let sy = ''; try { if (SY.id) sy = syStateText(); } catch (e) {} const el = $('#syncState'); if (el) el.textContent = sy || CLOUD.state === 'on' ? 'Saved to your Claude account — works on every device.' : CLOUD.state === 'readonly' ? 'This copy is view-only, so progress stays in this browser.' : 'Progress is saved in this browser.'; }
 
 /* ---- XP, streak */
 function addXP(n, x, y) {
@@ -344,14 +344,21 @@ function voiceRank(v) {
   return s;
 }
 const voiceQuality = v => { const id = `${v.name} ${v.voiceURI || ''}`; return /natural/i.test(id) ? 'Natural' : /premium|優化/i.test(id) ? 'Premium' : /enhanced|增強|加強/i.test(id) ? 'Enhanced' : /google/i.test(id) ? 'Google' : 'Basic'; };
+const voiceKey = v => `${String(v.name).trim().toLowerCase()}|${String(v.lang || '').replace('_', '-').toLowerCase()}`;
+function rankVoices(vs) { // best first, and each voice once: iPhones list some voices twice (two 美佳, two Mainland voices)
+  const seen = new Set();
+  return vs.map(v => [voiceRank(v), v]).filter(x => x[0] >= 0).sort((a, b) => b[0] - a[0]).map(x => x[1])
+    .filter(v => { const k = voiceKey(v); if (seen.has(k)) return false; seen.add(k); return true; });
+}
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices();
   if (!vs.length) return;
   voiceChecked = true;
-  VOICES = vs.map(v => [voiceRank(v), v]).filter(x => x[0] >= 0).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-  const mine = S && S.set && S.set.voice ? VOICES.find(v => v.voiceURI === S.set.voice) : null;
-  VOICE = mine || VOICES[0] || null;
+  VOICES = rankVoices(vs);
+  // the voice the learner picked: the exact one if this device has it, else the same voice by name (iOS lists some twice)
+  const picked = S && S.set && S.set.voice ? vs.find(v => v.voiceURI === S.set.voice) : null;
+  VOICE = (picked && voiceRank(picked) >= 0 ? picked : null) || VOICES[0] || null;
 }
 if ('speechSynthesis' in window) { // iOS Safari loads its voices late and does not always fire voiceschanged
   pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) { try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e2) {} }

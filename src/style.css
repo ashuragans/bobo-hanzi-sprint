@@ -1276,3 +1276,13 @@ body.kbd .sess.vvfit .ty-copyhead .tzg span{--s:48px}
 .vhelp summary{cursor:pointer;font-weight:700;color:var(--sky)}
 .vhelp ol{margin:8px 0 2px;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;color:var(--ink-2)}
 .a2text{white-space:pre-wrap;text-align:left;font-size:1.05rem;line-height:1.75;padding:12px 14px;border:2px solid var(--outline);border-radius:14px;background:var(--page-2);color:var(--ink);overflow-wrap:anywhere;max-width:100%}
+
+/* ---- sync and app install (app18) */
+:root{--qr-bg:#FFFFFF;--qr-ink:#111714}
+.sycode{font:800 clamp(.9rem,4.1vw,1.45rem)/1.2 var(--f-disp);letter-spacing:.04em;text-align:center;padding:10px 12px;border:2px dashed var(--sky);border-radius:12px;background:var(--sky-soft);color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.syqr{align-self:center;width:min(190px,60vw);padding:8px;border-radius:12px;background:var(--qr-bg);line-height:0}
+.syqr:empty{display:none}
+.syqr svg{width:100%;height:auto;display:block}
+.syqr svg path,.syqr svg rect[fill="#000000"]{fill:var(--qr-ink)}
+.appsteps{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.shareic{display:inline-grid;place-items:center;min-width:1.5em;border:1.5px solid var(--outline);border-radius:6px;font-weight:700;color:var(--sky)}
