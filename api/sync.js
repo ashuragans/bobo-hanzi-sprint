@@ -1,14 +1,17 @@
 // Progress sync for Bobo Hanzi Sprint (a Vercel Function, no dependencies).
 // One JSON document per sync id, kept in Upstash Redis: connect it once in Vercel → Storage → Upstash for Redis (free),
 // which sets KV_REST_API_URL / KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN) on the project.
+// A custom prefix chosen when connecting (MY_KV_REST_API_URL…) works too.
 // The browser sends sha256('bobo-sync-v1:' + sync code) as the id, never the code itself.
 //   GET    /api/sync?id=<64 hex>               → 200 {t, data} · 200 {none: true} when nothing is stored yet
 //   PUT    /api/sync?id=<64 hex>  {t, data, force?} → 200 {ok, t} · 200 {newer: {t, data}} when the stored copy is newer (unless force)
 // (expected outcomes answer 200, so browsers don't log them as failed requests)
 //   DELETE /api/sync?id=<64 hex>               → 200 {ok}
 // 503 {error:'not_configured'} until the database is connected. Newest copy wins (t = the learner's S.updatedAt).
-const STORE = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const ENV = process.env;
+const anyEnv = re => { const k = Object.keys(ENV).sort().find(k => re.test(k) && ENV[k]); return k ? ENV[k] : ''; };
+const STORE = ENV.KV_REST_API_URL || ENV.UPSTASH_REDIS_REST_URL || anyEnv(/(^|_)KV_REST_API_URL$/) || anyEnv(/(^|_)REDIS_REST_URL$/);
+const TOKEN = ENV.KV_REST_API_TOKEN || ENV.UPSTASH_REDIS_REST_TOKEN || anyEnv(/(^|_)KV_REST_API_TOKEN$/) || anyEnv(/(^|_)REDIS_REST_TOKEN$/);
 const MAX_BYTES = 900 * 1024;               // a year of heavy use is ~200 KB
 const KEEP_SECONDS = 400 * 24 * 3600;       // a copy nobody touches for 400 days is dropped
 

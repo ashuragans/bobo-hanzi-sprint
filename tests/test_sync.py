@@ -49,6 +49,10 @@ const call = (h, method, id, body) => new Promise(r => { const res = { statusCod
   out.tooBig = (await call(h, 'PUT', id, { t: 30, data: { x: 'y'.repeat(1000000) } })).status === 413;
   out.del = (await call(h, 'DELETE', id)).status === 200 && (await call(h, 'GET', id)).body.none === true;
   out.method = (await call(h, 'PATCH', id)).status === 405;
+  delete require.cache[require.resolve(path)]; // a custom prefix chosen when the database was connected
+  process.env.KV_REST_API_URL = ''; process.env.KV_REST_API_TOKEN = ''; process.env.BOBO_KV_REST_API_URL = 'https://redis.test'; process.env.BOBO_KV_REST_API_TOKEN = 'secret';
+  process.env.BOBO_KV_REST_API_READ_ONLY_TOKEN = 'readonly';
+  const hp = require(path); out.prefixed = (await call(hp, 'PUT', id, { t: 40, data: { xp: 4 } })).status === 200 && (await call(hp, 'GET', id)).body.t === 40;
   console.log(JSON.stringify(out));
 })();
 """
