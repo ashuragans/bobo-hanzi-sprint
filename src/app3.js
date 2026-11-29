@@ -176,10 +176,10 @@ function gItem(g) {
 function vGrammar(el, p) {
   const gid = p.g || S.ui.g || 'g_shi';
   S.ui.g = gid; saveLocal();
-  const groups = [['L0', '預備', 'Intro'], ['L1', '第一課', 'Lesson 1'], ['L2', '第二課', 'Lesson 2'], ['L3', '第三課', 'Lesson 3'], ['L4', '第四課', 'Lesson 4'], ['L5', '第五課', 'Lesson 5'], ['L6', '第六課', 'Lesson 6'], ['L7', '第七課', 'Lesson 7'], ['L8', '第八課', 'Lesson 8'], ['B', '之後', 'Later lessons (in the vocab table)']];
+  const groups = [['L0', '預備', 'Intro'], ['L1', '第一課', 'Lesson 1'], ['L2', '第二課', 'Lesson 2'], ['L3', '第三課', 'Lesson 3'], ['L4', '第四課', 'Lesson 4'], ['L5', '第五課', 'Lesson 5'], ['L6', '第六課', 'Lesson 6'], ['L7', '第七課', 'Lesson 7'], ['L8', '第八課', 'Lesson 8'], ['L9', '第九課', 'Lesson 9'], ['L10', '第十課', 'Lesson 10'], ['L11', '第十一課', 'Lesson 11'], ['L12', '第十二課', 'Lesson 12'], ['A2', 'TOCFL A2', 'Conjunctions & prepositions'], ['B', '之後', 'Later lessons (in the vocab table)']];
   const seenG = new Set();
   const listHTML = groups.map(([id, zh, en]) => {
-    const gs = (id === 'B' ? Object.keys(G).filter(g => G[g].later) : LMAP[id].grammar).filter(g => !seenG.has(g));
+    const gs = (id === 'B' ? Object.keys(G).filter(g => G[g].later) : id === 'A2' ? Object.keys(G).filter(g => G[g].a2) : LMAP[id].grammar).filter(g => !seenG.has(g));
     gs.forEach(g => seenG.add(g));
     if (!gs.length) return '';
     return `<h3><span class="han">${zh}</span><span class="small faint">${en}</span></h3>` + gs.map(g => gItem(g).replace('class="gitem"', `class="gitem" aria-current="${g === gid}"`)).join('');
@@ -190,7 +190,7 @@ function vGrammar(el, p) {
     <div class="glist page pad" id="glist"><div class="row" style="justify-content:space-between"><h2>語法 Grammar</h2>
       <button class="btn sm" id="gmix">${IC.bolt}Mixed practice</button></div>${listHTML}</div>
     <article class="page pad stack" id="gdetail">
-      <div><span class="eyebrow">${g.later ? 'Later lessons · in the vocab table' : (LNAME[g.L] || '') + ' · ' + (LEN[g.L] || '')}</span><h1 style="margin-top:6px">${esc(g.t)}</h1></div>
+      <div><span class="eyebrow">${g.a2 ? 'TOCFL A2 · conjunctions & prepositions' : g.later ? 'Later lessons · in the vocab table' : (LNAME[g.L] || '') + ' · ' + (LEN[g.L] || '')}</span><h1 style="margin-top:6px">${esc(g.t)}</h1></div>
       <div class="pattern">${esc(g.p)}</div>
       <p style="max-width:65ch">${esc(g.x)}</p>
       <div><h3 style="margin-bottom:6px">Examples</h3>${g.ex.map(([toks, en]) => `<div class="ex"><div class="zh">${ruby(toks)}</div><button class="playbtn" style="margin-top:6px" data-say="${esc(plainZh(toks))}" aria-label="Play">${IC.sound}</button><div class="en">${esc(en)}</div></div>`).join('')}</div>

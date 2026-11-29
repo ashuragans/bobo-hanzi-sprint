@@ -198,7 +198,8 @@ const UNITS = [
   ...LES.map((L, i) => ({ id: L.id, idx: i, zh: L.num, name: L.name, en: L.en, color: UCOL[i % UCOL.length],
     nodes: [{ t: 'words', part: 0, title: '生詞 1', en: 'Words 1' }, { t: 'words', part: 1, title: '生詞 2', en: 'Words 2' }, { t: 'grammar', title: '語法', en: 'Grammar' },
       { t: 'story', title: '課文', en: 'Dialogue' }, { t: 'words', part: 2, title: '生詞 3', en: 'Words 3' }, { t: 'listen', title: '聽力', en: 'Listening' },
-      { t: 'write', title: '寫字', en: 'Writing' }, { t: 'check', title: '單元考', en: 'Checkpoint' }].map((n, j) => Object.assign(n, { id: L.id + '-' + j, unit: L.id })) })),
+      { t: 'write', title: '寫字', en: 'Writing' }, { t: 'check', title: '單元考', en: 'Checkpoint' },
+      ...({ L10: [{ t: 'test', which: 'u910', title: '第九、十課', en: 'Lessons 9–10 test' }], L12: [{ t: 'test', which: 'u1112', title: '第十一、十二課', en: 'Lessons 11–12 test' }] }[L.id] || [])].map((n, j) => Object.assign(n, { id: L.id + '-' + j, unit: L.id })) })),
   { id: 'FIN', idx: LES.length, zh: '衝刺', name: '考前衝刺', en: 'Final sprint before the test', color: 'seal',
     nodes: [{ t: 'test', which: 'last', title: '上次的考卷', en: 'Your last test' }, { t: 'lmix', title: '聽力 A/B/C', en: 'Listening mix' }, { t: 'sweep', deck: 'T1', title: '詞表 1', en: 'Vocab table 1' },
       { t: 'test', which: 'teacher', title: '老師式考卷', en: 'Teacher-style test' }, { t: 'sweep', deck: 'T2', title: '詞表 2', en: 'Vocab table 2' }, { t: 'test', which: 'mock', title: '模擬考', en: 'Mixed mock test' },
@@ -216,7 +217,7 @@ function nodeDesc(nd) {
     listen: 'Hear a sentence, pick the picture A, B or C — like your teacher\'s listening test.',
     write: 'Watch the stroke order, trace it, then write characters from memory.',
     check: 'Mixed questions in your teacher\'s style. Score 60% to pass and open the chest.',
-    test: { last: 'Every question from the test your teacher gave you.', teacher: 'A full new test in your teacher\'s format.', mock: '40 mixed questions with a 30-minute timer.', mid: 'The reading part of your midterm, exactly as on the paper.', midstyle: 'A new test in your midterm\'s format, different every time.', u78: 'Only Lessons 7 and 8, in your teacher\'s format.' }[nd.which],
+    test: { last: 'Every question from the test your teacher gave you.', teacher: 'A full new test in your teacher\'s format.', mock: '40 mixed questions with a 30-minute timer.', mid: 'The reading part of your midterm, exactly as on the paper.', midstyle: 'A new test in your midterm\'s format, different every time.', u78: 'Only Lessons 7 and 8, in your teacher\'s format.', u910: 'Lessons 9 and 10 in the format of your test: listening, book-dialogue word banks, sentence parts.', u1112: 'Lessons 11 and 12 in the format of your Lessons 9–10 test. New every time.' }[nd.which],
     lmix: '10 listening questions: times, prices, food, places and more.',
     sweep: `Fast 4-choice round through ${nd.deck === 'T1' ? 'Level 1' : 'Level 2'} of the vocab table.` })[nd.t];
 }
@@ -293,7 +294,8 @@ function sessStory(L, nid) {
 function sessListen(L) {
   const all = lessonWordsOf(L), qs = [], met = all.filter(w => seen(w.k));
   if (ttsOK()) {
-    for (let i = 0; i < 4; i++) qs.push(qListenPic());
+    for (let i = 0; i < 4; i++) qs.push(i < 2 && LGEN_L[L] ? lessonListen(L) : qListenPic());
+    if (UT.listen2.some(x => x.L === L)) qs.push(...listen2Set([L], 2));
     for (let i = 0; i < 3; i++) { const x = genAny({ L, prefSeen: true }) || pick(SENTS.filter(y => y.L === L)); if (x) qs.push(qSentHear(x, {})); }
     sampleN(met.length >= 3 ? met : all, 3).forEach(w => qs.push(qWord(w, stageOf(w.k) >= 3 ? 'hearM' : 'hearH', Math.max(2, stageOf(w.k)), all)));
   } else {
@@ -307,7 +309,8 @@ function sessCheck(L) {
   sampleN(LL.grammar.filter(g => G[g]), 3).forEach(g => { const q = qGrammarFor(g, { L }); if (q) qs.push(withRetry(q, g)); });
   const go_ = genOrderQ({ L, prefSeen: true });
   if (go_) qs.push(qOrderNum(go_)); else sampleN(DRILLS.filter(d => d.k === 'order' && LL.grammar.includes(d.g)), 1).forEach(d => qs.push(qOrderNum({ t: d.t, a: d.a, en: d.en })));
-  const sp = { L0: [qLook], L1: [qLook, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L1'))))], L2: [qClock, qDate], L3: [qMW, qPrice], L4: [qBigNum, qMW], L5: [qLocation, qLocation], L6: [qListenPic, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L6'))))], L7: [qListenTrans, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L7'))))], L8: [qListenCloth, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L8'))))] }[L] || [];
+  const sp = { L0: [qLook], L1: [qLook, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L1-'))))], L2: [qClock, qDate], L3: [qMW, qPrice], L4: [qBigNum, qMW], L5: [qLocation, qLocation], L6: [qListenPic, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L6'))))], L7: [qListenTrans, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L7'))))], L8: [qListenCloth, () => qReading(pick(DATA.reading.filter(r => r.text.startsWith('L8'))))],
+    ...Object.fromEntries(['L9', 'L10', 'L11', 'L12'].map(l => [l, [() => lessonListen(l), () => qReading(pick(DATA.reading.filter(r => r.text.startsWith(l + '-'))))]])) }[L] || [];
   sp.forEach(f => { const q = f(); if (q && !(q.cat === 'listen' && !ttsOK())) qs.push(q); });
   qs.push(genFrame({ L }));
   const met = all.filter(w => seen(w.k));
@@ -332,7 +335,7 @@ function startNode(nd) {
   else if (nd.t === 'lmix') { cfg.hearts = 0; cfg.qs = ttsOK() ? shuffle([...Array.from({ length: 6 }, qListenPic), ...Array.from({ length: 4 }, () => { const x = genAny({ prefSeen: true }); return x ? qSentHear(x, {}) : qListenPic(); })]) : shuffle(DATA.reading).slice(0, 8).map(r => qReading(r)); }
   else if (nd.t === 'sweep') { cfg.hearts = 0; const ws = deckWords(nd.deck); cfg.len = 15; cfg.gen = wordGen(buildQueue(ws, 24, 24), { teach: 0, pool: ws }); }
   else if (nd.t === 'test') { cfg.hearts = 0; cfg.adaptive = false; cfg.mock = true; cfg.type = nd.which; cfg.title = nd.title;
-    if (nd.which === 'last') cfg.qs = lastTest(); else if (nd.which === 'mid') cfg.qs = midTest(); else if (nd.which === 'midstyle') cfg.qs = midStyleTest(); else if (nd.which === 'u78') cfg.qs = unitTest(['L7', 'L8']); else if (nd.which === 'teacher') cfg.qs = teacherTest(); else { cfg.qs = mockQuiz(true); cfg.exam = true; cfg.minutes = 30; } }
+    if (nd.which === 'last') cfg.qs = lastTest(); else if (nd.which === 'mid') cfg.qs = midTest(); else if (nd.which === 'midstyle') cfg.qs = midStyleTest(); else if (nd.which === 'u78') cfg.qs = unitTest(['L7', 'L8']); else if (nd.which === 'u910') cfg.qs = unitTest2(['L9', 'L10']); else if (nd.which === 'u1112') cfg.qs = unitTest2(['L11', 'L12']); else if (nd.which === 'teacher') cfg.qs = teacherTest(); else { cfg.qs = mockQuiz(true); cfg.exam = true; cfg.minutes = 30; } }
   cfg.onDone = res => {
     const first = !nodeCount(nd.id);
     const need = nd.t === 'check' ? 60 : 0;
@@ -524,7 +527,8 @@ function saveTab(T) {
 function vPractice(el) {
   const weakN = deckWords('weak').length, dueN = WL.filter(w => due(w.k)).length;
   const sc = smartCounts();
-  const tiles = [['smart', {}, '智慧', 'Smart review', sc.seen ? `${sc.due} due · ${sc.weak} weak · ${sc.conf} mix-ups` : 'Built from your mistakes', 'pink'], ['cards', { deck: 'LALL', mode: 'flip' }, '翻卡', 'Flashcards', dueN ? dueN + ' due now' : 'Spaced repetition', 'jade'], ['cards', { deck: 'T1', mode: 'speed' }, '快選', 'Speed sweep', 'Race through the vocab table', 'gold'],
+  const tyw = tyDeckWords(S.set.ty.deck), tym = tyw.filter(w => tyLevel(w.k) === 3).length;
+  const tiles = [['type', {}, '打字', 'Type the pinyin', `${tym}/${tyw.length} mastered`, 'sky'], ['smart', {}, '智慧', 'Smart review', sc.seen ? `${sc.due} due · ${sc.weak} weak · ${sc.conf} mix-ups` : 'Built from your mistakes', 'pink'], ['cards', { deck: 'LALL', mode: 'flip' }, '翻卡', 'Flashcards', dueN ? dueN + ' due now' : 'Spaced repetition', 'jade'], ['cards', { deck: 'T1', mode: 'speed' }, '快選', 'Speed sweep', 'Race through the vocab table', 'gold'],
     ['cards', { deck: 'weak', mode: 'flip' }, '錯題', 'Weak words', weakN + ' to fix', 'seal'], ['clinic', {}, '字形', 'Mix-up clinic', mixCount() ? mixCount() + ' look-alike pair' + (mixCount() > 1 ? 's' : '') + ' you mix up' : 'Characters that look alike', 'pink'], ['tricks', {}, '記憶法', 'Memory tricks', hardWords(6).length ? `${hardWords(6).length} hard word${hardWords(6).length > 1 ? 's' : ''} need a trick` : 'A story for every character', 'taro'], ['miss', {}, '錯題本', 'Mistake notebook', Object.keys(S.miss).length ? `${missDue().length} to redo · ${Object.keys(S.miss).length} saved` : 'Every question you miss', 'seal'], ['lessons', {}, '課文', 'Dialogues', 'Read and listen to every lesson', 'sky'],
     ['grammar', {}, '語法', 'Grammar library', `All ${Object.keys(G).length} points with examples`, 'taro'], ['write', { mode: 'dict' }, '聽寫', 'Dictation', 'Hear it, write it', 'tea']];
   el.innerHTML = `<div class="stack"><div class="sec-head"><div><span class="eyebrow">練習 · Practice</span><h1>Practice anything, anytime</h1></div></div>

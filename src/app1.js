@@ -11,8 +11,8 @@ WL.forEach(w => { if (!H2W[w.h]) H2W[w.h] = w; });
 WL.forEach(w => (w.alt || '').split('/').forEach(a => { if (a && !/\d/.test(a) && !H2W[a]) H2W[a] = w; }));
 const LES = DATA.lessons, LMAP = Object.fromEntries(LES.map(l => [l.id, l]));
 const G = DATA.grammar, DRILLS = DATA.drills, MN = DATA.mnemo;
-const LNAME = { L0: '預備', L1: '第一課', L2: '第二課', L3: '第三課', L4: '第四課', L5: '第五課', L6: '第六課', L7: '第七課', L8: '第八課', B: '之後' };
-const LEN = { L0: 'Intro', L1: 'Lesson 1', L2: 'Lesson 2', L3: 'Lesson 3', L4: 'Lesson 4', L5: 'Lesson 5', L6: 'Lesson 6', L7: 'Lesson 7', L8: 'Lesson 8', B: 'Later lessons' };
+const LNAME = { L0: '預備', L1: '第一課', L2: '第二課', L3: '第三課', L4: '第四課', L5: '第五課', L6: '第六課', L7: '第七課', L8: '第八課', L9: '第九課', L10: '第十課', L11: '第十一課', L12: '第十二課', B: '之後' };
+const LEN = { L0: 'Intro', L1: 'Lesson 1', L2: 'Lesson 2', L3: 'Lesson 3', L4: 'Lesson 4', L5: 'Lesson 5', L6: 'Lesson 6', L7: 'Lesson 7', L8: 'Lesson 8', L9: 'Lesson 9', L10: 'Lesson 10', L11: 'Lesson 11', L12: 'Lesson 12', B: 'Later lessons' };
 const SYN = [['二','兩'],['他','她','它'],['常常','時常','經常'],['快樂','高興','開心'],['美','漂亮','美麗'],['讀書','唸書','念','讀','看書'],['早上','上午','早'],
   ['星期天','禮拜天','週日'],['枝','支'],['元','塊'],['和','跟'],['學','學習'],['認為','覺得','想'],['看見','看到'],['聽見','聽到'],['巴士','公車','公共汽車'],
   ['超商','便利商店'],['日文','日語'],['英文','英語'],['房子','屋子'],['午餐','中飯'],['書包','背包'],['喜歡','喜愛','愛'],['妳','你'],['禮拜','星期'],
@@ -48,7 +48,9 @@ function defState() {
     pearls: 0, path: {}, quests: null, ach: {}, ward: { flavor: 'milk', acc: 'band', owned: ['fl:milk', 'ac:none', 'ac:band'] }, totals: { sessions: 0, perfect: 0, chests: 0, night: 0 },
     bestCombo: 0, name: '', freeze: 0, dayLog: {}, lastNode: '', seenIntro: false,
     wm: {}, conf: {}, look: {}, sk: {}, pk: {}, dial: .35, recentS: [], fs: {}, cc: {}, qs: {}, ga: {}, miss: {}, myMn: {}, mt: {},
-    set: { ph: 'py', en: true, rate: 0.85, sfx: true, shadow: false, hint: 'tap', hintV: 2 } };
+    ty: {}, tt: {}, tc: {}, // 打字 typing practice (app16): per word, per tone, tone mix-ups
+    set: { ph: 'py', en: true, rate: 0.85, sfx: true, shadow: false, hint: 'tap', hintV: 2, voice: '', ty: { deck: 'L1112', d2: 1, face: 'mix', n: 15, tones: 'strict', retype: 1,
+      live: 1, keys: 1, prev: 1, uu: 0, typo: 0, hints: 1, say: 1, auto: 0, detail: 'full', timer: 0, hearts: 0, newN: -1 } } };
 }
 function normalize(s) {
   const d = defState();
@@ -56,9 +58,12 @@ function normalize(s) {
   o.set = Object.assign(defState().set, (s && s.set) || {});
   o.ward = Object.assign(defState().ward, (s && s.ward) || {});
   o.totals = Object.assign(defState().totals, (s && s.totals) || {});
-  ['cards', 'plan', 'gd', 'cat', 'written', 'ui', 'path', 'ach', 'dayLog', 'wm', 'conf', 'look', 'sk', 'pk', 'fs', 'cc', 'qs', 'ga', 'miss', 'myMn', 'mt'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; });
+  o.set.ty = Object.assign(defState().set.ty, (o.set.ty && typeof o.set.ty === 'object') ? o.set.ty : {});
+  if (!(s && s.set && s.set.ty && s.set.ty.d2)) { if (o.set.ty.deck === 'L78') o.set.ty.deck = 'L1112'; o.set.ty.d2 = 1; } // the old default deck moves on to the next test, once
+  ['cards', 'plan', 'gd', 'cat', 'written', 'ui', 'path', 'ach', 'dayLog', 'wm', 'conf', 'look', 'sk', 'pk', 'fs', 'cc', 'qs', 'ga', 'miss', 'myMn', 'mt', 'ty', 'tt', 'tc'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; });
   ['mocks', 'custom', 'recentS'].forEach(k => { if (!Array.isArray(o[k])) o[k] = []; });
   if (typeof o.dial !== 'number') o.dial = .35;
+  if (typeof o.set.voice !== 'string') o.set.voice = ''; // the Chinese voice the learner picked ('' = the best one on this device)
   if (!o.set.hintV) { o.set.hint = 'tap'; o.set.hintV = 2; }
   if (!Array.isArray(o.ward.owned)) o.ward.owned = defState().ward.owned;
   if (typeof o.pearls !== 'number') o.pearls = 0;
@@ -189,9 +194,13 @@ function catAnswer(c, ok) { const a = S.cat[c] || [0, 0]; S.cat[c] = [a[0] + (ok
 const DECKS = [
   { id: 'L0', zh: '預備', en: 'Intro' }, { id: 'L1', zh: '第一課', en: 'Lesson 1' }, { id: 'L2', zh: '第二課', en: 'Lesson 2' }, { id: 'L3', zh: '第三課', en: 'Lesson 3' },
   { id: 'L4', zh: '第四課', en: 'Lesson 4' }, { id: 'L5', zh: '第五課', en: 'Lesson 5' }, { id: 'L6', zh: '第六課', en: 'Lesson 6' }, { id: 'L7', zh: '第七課', en: 'Lesson 7' }, { id: 'L8', zh: '第八課', en: 'Lesson 8' }, { id: 'L78', zh: '第七八課', en: 'Lessons 7–8 (test)' },
+  { id: 'L9', zh: '第九課', en: 'Lesson 9' }, { id: 'L10', zh: '第十課', en: 'Lesson 10' }, { id: 'L910', zh: '第九十課', en: 'Lessons 9–10 (test)' },
+  { id: 'L11', zh: '第十一課', en: 'Lesson 11' }, { id: 'L12', zh: '第十二課', en: 'Lesson 12' }, { id: 'L1112', zh: '第十一十二課', en: 'Lessons 11–12 (test)' },
   { id: 'T1', zh: '詞表 1', en: 'Vocab table L1' }, { id: 'T2', zh: '詞表 2', en: 'Vocab table L2' }, { id: 'MID', zh: '期中考', en: 'Midterm words' }, { id: 'weak', zh: '錯題', en: 'Weak words' }, { id: 'MY', zh: '我的', en: 'My words' }];
 function deckWords(id) {
-  if (/^L\d$/.test(id)) return LMAP[id].words.map(k => W[k]);
+  if (/^L\d\d?$/.test(id) && LMAP[id]) return LMAP[id].words.map(k => W[k]);
+  if (id === 'L910') return uniq(LMAP.L9.words.concat(LMAP.L10.words)).map(k => W[k]); // the Lessons 9–10 test
+  if (id === 'L1112') return uniq(LMAP.L11.words.concat(LMAP.L12.words)).map(k => W[k]); // the Lessons 11–12 test
   if (id === 'L78') return uniq(LMAP.L7.words.concat(LMAP.L8.words)).map(k => W[k]); // the Lessons 7–8 test
   if (id === 'LALL') return uniq(LES.flatMap(l => l.words)).map(k => W[k]);
   if (id === 'T1') return WL.filter(w => w.lv === 1);
@@ -316,30 +325,57 @@ const WEEK = '天一二三四五六';
 const WEEK_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 /* ============================================================ audio */
-let VOICE = null, voiceChecked = false;
+/* The best Chinese voice on this device. iPhones and Macs list joke "Eloquence" voices (Eddy, Flo, Grandma, Reed, Rocko,
+   Sandy, Shelley…) and old novelty voices among the Chinese ones, and Safari used to pick the first one: the robotic sound.
+   voiceRank() puts natural voices first: Edge's "Online (Natural)" voices, Apple's Premium / Enhanced 美佳 Meijia, Google's
+   voices, then the compact ones; Taiwan Mandarin before Mainland, never Cantonese. S.set.voice = the one the learner picked. */
+let VOICE = null, voiceChecked = false, VOICES = [];
+const FUN_VOICE = /eloquence|speech\.synthesis\.voice\.|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bahh|bells|boing|bubbles|cellos|fred|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|bad news|good news)\b/i;
+function voiceRank(v) {
+  const id = `${v.name} ${v.voiceURI || ''}`, lang = String(v.lang || '').replace('_', '-');
+  if (!/^(zh|cmn)/i.test(lang) || /HK|yue|MO/i.test(lang) || /粵|廣東|cantonese|sinji|善怡/i.test(id)) return -1;
+  if (FUN_VOICE.test(id)) return 1; // only if there is nothing else
+  let s = /TW|Hant/i.test(lang) || /臺灣|台灣|taiwan/i.test(id) ? 40 : /CN|Hans|cmn/i.test(lang) ? 25 : 15;
+  if (/online.*natural|natural/i.test(id)) s += 40; // Microsoft Edge neural voices (HsiaoChen, HsiaoYu, YunJhe…)
+  if (/premium|優化/i.test(id)) s += 35; else if (/enhanced|增強|加強/i.test(id)) s += 28;
+  if (/google/i.test(id)) s += 18;
+  if (/meijia|mei-jia|美佳/i.test(id)) s += 8;
+  if (/compact|精簡/i.test(id)) s -= 6;
+  return s;
+}
+const voiceQuality = v => { const id = `${v.name} ${v.voiceURI || ''}`; return /natural/i.test(id) ? 'Natural' : /premium|優化/i.test(id) ? 'Premium' : /enhanced|增強|加強/i.test(id) ? 'Enhanced' : /google/i.test(id) ? 'Google' : 'Basic'; };
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices();
   if (!vs.length) return;
   voiceChecked = true;
-  VOICE = vs.find(v => /zh[-_]TW/i.test(v.lang)) || vs.find(v => /zh[-_]CN|cmn/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|yue/i.test(v.lang)) || null;
+  VOICES = vs.map(v => [voiceRank(v), v]).filter(x => x[0] >= 0).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  const mine = S && S.set && S.set.voice ? VOICES.find(v => v.voiceURI === S.set.voice) : null;
+  VOICE = mine || VOICES[0] || null;
 }
-if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+if ('speechSynthesis' in window) { // iOS Safari loads its voices late and does not always fire voiceschanged
+  pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) { try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e2) {} }
+  [300, 1000, 2500, 6000].forEach(t => setTimeout(() => { if (!VOICES.length) pickVoice(); }, t));
+}
 const ttsOK = () => ('speechSynthesis' in window) && (!voiceChecked || !!VOICE);
 let speakToken = 0;
-function speak(text, rate) {
+function speak(text, rate, voice) {
   return new Promise(res => {
     if (!('speechSynthesis' in window)) return res(false);
     try {
-      const tok = ++speakToken;
+      const tok = ++speakToken, busy = speechSynthesis.speaking || speechSynthesis.pending;
       speechSynthesis.cancel();
+      if (!VOICES.length) pickVoice();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = VOICE ? VOICE.lang : 'zh-TW'; if (VOICE) u.voice = VOICE;
+      const vv = voice || VOICE; u.lang = vv ? vv.lang : 'zh-TW'; if (vv) u.voice = vv;
       u.rate = rate || S.set.rate;
+      speak.u = u; // Safari can drop an utterance that nothing refers to before it ends
       let done = false; const fin = ok => { if (!done) { done = true; res(ok && tok === speakToken); } };
       u.onend = () => fin(true); u.onerror = () => fin(false);
-      speechSynthesis.speak(u);
-      setTimeout(() => fin(true), 1800 + text.length * 520);
+      // Safari sometimes skips an utterance sent right after cancel(): wait a moment when something was playing
+      const go = () => { if (tok === speakToken) speechSynthesis.speak(u); else fin(false); };
+      if (busy) setTimeout(go, 90); else go();
+      setTimeout(() => fin(true), 1900 + text.length * 520 / (u.rate || 1));
     } catch (e) { res(false); }
   });
 }

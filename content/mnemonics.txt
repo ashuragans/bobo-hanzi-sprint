@@ -428,3 +428,85 @@
 正|一 + 止 stop|Stopping (止) right at the line (一): correct, just. 正在 = right now (doing).
 內|冂 + 入 enter|Entering (入) the space (冂): inside. 內衣 = underwear.
 桃|木 tree + 兆|A fruit tree (木): peach. 桃園 = Taoyuan.
+通|辶 walk + 甬 passage|Walk (辶) down a long passage (甬) and come out the other side: go through, connect. 交通 = traffic, transportation.
+華|艹 flowers + 𠦒 branches|A tree whose every branch (𠦒) bursts into flowers (艹): splendid — the old proud name for China. 華語 = Chinese.
+碰|石 stone + 並 side by side|Two stones (石) set side by side (並) knock together — clack!: bump into, touch. 不要碰 = don't touch.
+型|刑 cut a mold + 土 earth|Clay (土) pressed into a mold cut with a knife (刑): a model, a pattern. 句型 = sentence pattern.
+主|丶 flame + 王 lamp stand|The flame (丶) sits on top of the lamp stand (王); whoever lights the lamp is the master of the house: main, master. 主詞 = subject.
+詞|言 words + 司 manager|The manager (司) picks out the words (言) one by one: a word. 名詞 = noun, 動詞 = verb.
+形|开 frame + 彡 brush streaks|Brush streaks (彡) drawn on a frame (开) give it a shape: shape, form. 形容詞 = adjective (a word that gives things a shape).
+抽|扌 hand + 由 from|A hand (扌) pulls something out from (由) a box: draw out. 抽菸 = to smoke (draw on a cigarette).
+菸|艹 plant + 於 at|A plant (艹) whose leaves end up rolled and lit: tobacco. 抽菸 = to smoke. 不可抽菸 = no smoking.
+之|a foot stepping on a winding path|A little path that winds from one place to another: "of" in old Chinese, and 之間 = between (the path between two places).
+完|宀 roof + 元 whole|Under the roof (宀) everything is whole (元) again — the job is done: finished, complete. 完成 = to complete.
+答|⺮ bamboo + 合 fit together|Two bamboo (⺮) slips that fit together (合), like a question and its reply: answer. 回答 = to answer.
+許|言 words + 午 noon|Words (言) said at noon (午) when the boss finally lets you go: to allow; maybe. 也許 = maybe.
+換|扌 hand + 奐 shiny new|A hand (扌) swapping the old thing for a shiny new one (奐): to change, to exchange. 換衣服 = change clothes.
+燒|火 fire + 堯 piled high|Fire (火) piled up high (堯): to burn — a fever burns you up. 發燒 = have a fever.
+罩|罒 net + 卓 held up high|A net (罒) held up (卓) over something: a cover. 口罩 = a cover for your mouth = face mask.
+指|扌 hand + 旨 meaning|The part of your hand (扌) that shows what you mean (旨): a finger, to point. 手指 = finger.
+咳|口 mouth + 亥 pig|A mouth (口) going "hai! hai!" like a grunting pig (亥): to cough. 咳嗽 = cough.
+嗽|口 mouth + 欶 suck in|A mouth (口) that sucks air in (欶) and barks it out again: to cough. 咳嗽 = cough.
+擔|扌 hand + 詹 a load|A hand (扌) shouldering a heavy load (詹): to carry. 擔心 = carry it on your heart = to worry.
+章|音 sound + 十 ten|Ten (十) sounds (音) strung together into one piece: a chapter, an article. 文章 = article.
+留|卯 open doors + 田 field|The doors (卯) of the field (田) stay open because you stay behind: to stay, to keep, to leave. 留言 = leave a message.
+愉|忄 heart + 俞 a boat|A heart (忄) drifting along in a little boat (俞): pleased, relaxed. 愉快 = happy.
+理|王 jade + 里 village|Jade (王) cut neatly along its grain, like the tidy lanes of a village (里): order; to look after. 護理師 = nurse.
+者|耂 old + 日 sun|The old one (耂) sitting in the sun (日) who does the telling: the person who does it. 記者 = reporter.
+畢|田 field + a net on a pole|The net comes down over the field (田) when the whole harvest is in: finished. 畢業 = graduate.
+必|心 heart + 丿 a slash|A sword slash (丿) right through the heart (心): it MUST be so! 不必 = need not.
+使|亻 person + 吏 official|A person (亻) sent out by an official (吏): to send; to use. 使用 = to use.
+度|广 building + 廿 + 又 hand|Hands (又) measuring a building (广) bit by bit: a degree, a measure. 溫度 = temperature, 三十八度 = 38 degrees.
+溫|氵 water + 昷 warm bowl|Water (氵) in a warm bowl (昷): warm. 溫度 = temperature, 體溫 = body temperature.
+處|虍 tiger + 夂 walk + 几 stool|A tiger (虍) walks (夂) to its stool (几) and settles in its place: a place, a point. 好處 = a good point, benefit.
+疼|疒 sickness + 冬 winter|Sick (疒) in winter (冬) — everything aches: to hurt. 頭疼 = headache.
+髒|骨 bones + 葬 burial|Bones (骨) dug up from a burial (葬), covered in mud: dirty. 髒 ↔ 乾淨.
+臟|月 body + 藏 hidden|The body (月) parts hidden (藏) inside you: organs. 心臟 = heart.
+案|安 settled + 木 wood|A wooden (木) desk where every matter gets settled (安): a case, a table. 答案 = the answer.
+籠|⺮ bamboo + 龍 dragon|A bamboo (⺮) cage big enough for a dragon (龍): a cage, a steamer basket. 小籠包 = buns from the little steamer basket.
+牆|爿 boards + 嗇 granary|Boards (爿) built up around the granary (嗇): a wall. 牆上有一張畫 = there's a picture on the wall.
+授|扌 hand + 受 receive|Handing (扌) knowledge to someone who receives (受) it: to teach. 教授 = professor.
+領|令 order + 頁 head|The head (頁) who gives the orders (令): to lead; to collect. 領錢 = collect money from the bank.
+存|子 child + 才 talent|Keeping a child (子) safe while its talent (才) grows: to keep, to store. 存錢 = save money.
+遲|辶 walk + 犀 rhinoceros|Walking (辶) as slowly as a rhinoceros (犀): late. 遲到 = arrive late.
+而|a beard hanging down|A long beard flowing down and on and on: and, but. 而且 = and also, moreover.
+且|plates stacked up|Offering plates stacked one on top of another: and also. 而且 = moreover.
+節|⺮ bamboo + 即 at once|The joints of a bamboo (⺮) stalk, one section after the next: a section, a festival, a program. 節目 = TV program.
+目|an eye standing up|An eye drawn on its end: eye; an item. 節目 = program (item on the list).
+談|言 words + 炎 two fires|Words (言) around the campfire (炎) late into the night: to talk. 談 = talk about.
+親|立 stand + 木 tree + 見 see|A parent standing (立) on a tree (木) to see (見) the child coming home: parent; close. 父親 = father, 母親 = mother.
+結|糸 silk + 吉 lucky|Tying silk threads (糸) together on a lucky (吉) day: to tie a knot. 結婚 = to get married.
+婚|女 woman + 昏 dusk|In the old days the bride (女) arrived at dusk (昏): marriage. 結婚 = get married.
+廠|广 big shed + 敞 open|A big open (敞) shed (广) full of machines: a factory. 工廠 = factory.
+例|亻 person + 列 line up|People (亻) lined up (列) to show how it's done: an example. 例如 = for example.
+濕|氵 water + 㬎 silk in the sun|Water (氵) still dripping from silk hung in the sun: wet. 濕季 = the wet season.
+亞|plan of a big house|The floor plan of a grand house, second only to the palace: second; Asia. 亞洲 = Asia.
+洲|氵 water + 州 land in a river|Land (州) with water (氵) all around it: a continent. 亞洲 Asia, 歐洲 Europe, 非洲 Africa.
+歐|區 area + 欠 open mouth|A region (區) where people sing with wide open mouths (欠): Europe. 歐洲 = Europe.
+數|婁 a pile + 攵 tapping hand|A hand (攵) tapping each thing in a pile (婁) as it counts: a number, to count. 分數 = score.
+靜|青 clear + 爭 fight|When the fighting (爭) stops, everything is clear (青) and still: quiet. 安靜 = quiet.
+散|龷 hemp + 月 + 攵 hand|A hand (攵) beating hemp stalks so the fibres fly apart: to scatter; to wander. 散步 = take a walk.
+管|⺮ bamboo + 官 official|A bamboo (⺮) pipe the official (官) uses to keep things in order: a tube; to manage. 不管 = no matter.
+除|阝 steps + 余 leftover|Clearing the leftovers (余) off the steps (阝): to remove; except. 除了 = except, besides.
+另|口 mouth + 力 strength|Another mouth (口) with its own strength (力): other, separate. 另外 = in addition.
+資|次 next + 貝 money|Money (貝) set aside for the next (次) step: resources. 資料 = information, data.
+查|木 tree + 旦 dawn|Checking every tree (木) at dawn (旦): to check, to look up. 查字典 = look it up in the dictionary.
+價|亻 person + 賈 merchant|A person (亻) bargaining with a merchant (賈): price. 價錢 = price.
+警|敬 respect + 言 words|Words (言) that demand respect (敬): a warning. 警察 = police.
+察|宀 roof + 祭 offering|Looking very carefully at the offering (祭) under the roof (宀): to examine. 警察 = police.
+博|十 ten + 尃 spread|Knowledge spread (尃) in ten (十) directions: wide, rich. 博物館 = museum.
+格|木 wood + 各 each|Wooden (木) bars, one for each (各) square: a grid, a standard. 價格 = price.
+解|角 horn + 刀 knife + 牛 ox|Cutting (刀) the horn (角) off an ox (牛) to take it apart: to untie, to understand. 了解 = understand.
+觀|雚 heron + 見 see|A heron (雚) standing still to see (見) everything around it: to look at. 參觀 = to visit.
+消|氵 water + 肖 small|Water (氵) washing something away until it's tiny (肖): to vanish. 消息 = news.
+尤|a hand with an extra mark|A hand with something extra on it: especially. 尤其 = especially.
+合|亼 lid + 口 opening|A lid (亼) fitting snugly on an opening (口): to fit, to close. 合適 = suitable.
+適|辶 walk + 啇 the root|Walking (辶) right to the spot where things belong: suitable, fitting. 合適 = suitable.
+品|口 three mouths|Three mouths (口口口) tasting the goods: an article, a product. 商品 = product.
+浴|氵 water + 谷 valley|Water (氵) filling a valley (谷) like a giant bathtub: to bathe. 浴室 = bathroom.
+吹|口 mouth + 欠 breath|A mouth (口) puffing out a big breath (欠): to blow. 吹頭髮 = blow-dry your hair.
+檢|木 wood + 僉 all|Checking all (僉) the wooden (木) labels one by one: to inspect. 檢查 = to check, examine.
+羊|a sheep's head with horns|Two horns on top, then the head and body: sheep. 美 (beautiful) has a sheep on top!
+櫃|木 wood + 匱 box|A wooden (木) box (匱) for keeping things: a cabinet. 衣櫃 = wardrobe.
+排|扌 hand + 非 two rows|A hand (扌) setting things out in two rows (非): to line up, arrange. 安排 = arrange.
+式|弋 stake + 工 work|Work (工) done right to the stake (弋): the proper way, a style. 方式 = way, method.

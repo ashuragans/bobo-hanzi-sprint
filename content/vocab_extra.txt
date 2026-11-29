@@ -248,3 +248,224 @@
 逛||guàng|to stroll; to go window-shopping
 韓文||Hánwén|Korean (language)
 桃園||Táoyuán|Taoyuan
+校車||xiàochē|school bus
+市中心||shìzhōngxīn|city center; downtown
+交通工具||jiāotōng gōngjù|means of transportation
+華語||Huáyǔ|Chinese (language)
+電線||diànxiàn|electric wire
+碰||pèng|to touch; to bump into
+怎麼會||zěnme huì|how come…? (surprised)
+句型||jùxíng|sentence pattern
+主詞||zhǔcí|subject (grammar)
+動詞||dòngcí|verb
+名詞||míngcí|noun
+形容詞||xíngróngcí|adjective
+年輕人||niánqīngrén|young people
+難吃||nánchī|tastes bad (food)
+難喝||nánhē|tastes bad (drinks)
+難看||nánkàn|ugly; not nice to look at
+好聽||hǎotīng|nice to listen to
+難聽||nántīng|unpleasant to listen to
+好唱||hǎochàng|easy to sing
+難唱||nánchàng|hard to sing
+好學||hǎoxué|easy to learn
+難學||nánxué|hard to learn
+好找||hǎozhǎo|easy to find
+難找||nánzhǎo|hard to find
+好騎||hǎoqí|easy to ride
+難騎||nánqí|hard to ride
+穿穿看||chuānchuān kàn|to try on (clothes)
+吃吃看||chīchī kàn|to try tasting
+找時間||zhǎo shíjiān|to find time
+花時間||huā shíjiān|to spend time
+抽菸||chōuyān|to smoke
+之間||zhījiān|between; among
+完成||wánchéng|to complete; to finish
+回答||huídá|to answer
+書法||shūfǎ|calligraphy
+毛筆||máobǐ|writing brush
+也許||yěxǔ|maybe; perhaps
+期中考||qízhōngkǎo|midterm exam
+期末考||qímòkǎo|final exam
+語言交換||yǔyán jiāohuàn|language exchange
+學期||xuéqí|semester
+上學期||shàng xuéqí|last semester
+下學期||xià xuéqí|next semester
+請假||qǐngjià|to ask for leave
+放假||fàngjià|to have a holiday; to be on vacation
+假日||jiàrì|holiday; day off
+假期||jiàqí|vacation; holidays
+病假||bìngjià|sick leave
+事假||shìjià|personal leave
+發燒||fāshāo|to have a fever
+口罩||kǒuzhào|face mask
+手指||shǒuzhǐ|finger
+手指頭||shǒuzhǐtou|finger
+咳嗽||késòu|to cough
+不舒服||bù shūfu|unwell; uncomfortable
+接電話||jiē diànhuà|to answer the phone
+擔心||dānxīn|to worry
+忘記||wàngjì|to forget
+好了||hǎo le|to be well again; better now
+卡片||kǎpiàn|card
+文章||wénzhāng|article; essay
+留言||liúyán|to leave a message; message
+留||liú|to stay; to keep; to leave (for someone)
+留下來||liú xiàlái|to stay behind
+還沒||háiméi|not yet
+這樣||zhèyàng|like this; this way
+什麼樣||shénmeyàng|what kind of
+約||yuē|to make an appointment; to ask out
+約會||yuēhuì|date; appointment
+什麼時候||shénme shíhòu|when?
+點菜||diǎncài|to order dishes
+照相機||zhàoxiàngjī|camera
+心情||xīnqíng|mood
+愉快||yúkuài|happy; pleasant
+護理師||hùlǐshī|nurse
+記者||jìzhě|reporter
+畢業||bìyè|to graduate
+準時||zhǔnshí|on time; punctual
+沒意思||méi yìsi|boring; not interesting
+無聊||wúliáo|boring
+不用||búyòng|no need to
+不必||búbì|need not
+有用||yǒuyòng|useful
+沒用||méiyòng|useless
+好用||hǎoyòng|easy to use; handy
+使用||shǐyòng|to use
+換||huàn|to change; to exchange
+交換||jiāohuàn|to exchange; to swap
+爬山||páshān|to go hiking; to climb a mountain
+有事||yǒushì|to have something to do; something's wrong
+沒事||méishì|it's nothing; to be free
+度||dù|degree (temperature)
+溫度||wēndù|temperature
+體溫||tǐwēn|body temperature
+看醫生||kàn yīshēng|to see a doctor
+病人||bìngrén|patient
+看病||kànbìng|to see a doctor; to treat a patient
+好處||hǎochù|benefit; advantage
+很少||hěn shǎo|seldom; very few
+平日||píngrì|weekday(s)
+藥局||yàojú|pharmacy
+疼||téng|to ache; sore
+牙醫||yáyī|dentist
+髒||zāng|dirty
+心臟||xīnzàng|heart
+背||bèi|back (body)
+腿||tuǐ|leg
+加班||jiābān|to work overtime
+答案||dá'àn|answer (to a question)
+沒辦法||méi bànfǎ|there's no way; it can't be helped
+留學||liúxué|to study abroad
+炒飯||chǎofàn|fried rice
+炒蛋||chǎodàn|fried eggs
+雞湯||jītāng|chicken soup
+小籠包||xiǎolóngbāo|soup dumplings
+酸辣湯||suānlàtāng|hot and sour soup
+完||wán|to finish
+吃完||chīwán|to finish eating
+圖畫||túhuà|picture; drawing
+牆||qiáng|wall
+教授||jiàoshòu|professor
+長大||zhǎngdà|to grow up
+領錢||lǐngqián|to withdraw money
+存錢||cúnqián|to deposit money; to save money
+發生||fāshēng|to happen
+辛苦了||xīnkǔ le|thanks for your hard work
+同事||tóngshì|colleague; co-worker
+同班同學||tóngbān tóngxué|classmate (same class)
+遲到||chídào|to be late
+麵包店||miànbāodiàn|bakery
+而且||érqiě|moreover; and also
+睡||shuì|to sleep
+節目||jiémù|(TV) program
+談||tán|to talk about; to discuss
+父親||fùqīn|father
+母親||mǔqīn|mother
+結婚||jiéhūn|to get married
+冷氣機||lěngqìjī|air conditioner
+工廠||gōngchǎng|factory
+工人||gōngrén|worker
+做法||zuòfǎ|way of doing something
+例如||lìrú|for example
+比如||bǐrú|for example
+季節||jìjié|season
+春季||chūnjì|spring (season)
+夏季||xiàjì|summer (season)
+秋季||qiūjì|autumn (season)
+冬季||dōngjì|winter (season)
+乾季||gānjì|dry season
+濕季||shījì|wet season
+大部分||dà bùfèn|most; the greater part
+少部分||shǎo bùfèn|a small part; a few
+亞洲||Yàzhōu|Asia
+歐洲||Ōuzhōu|Europe
+美洲||Měizhōu|the Americas
+非洲||Fēizhōu|Africa
+東部||dōngbù|the east (of a country)
+西部||xībù|the west (of a country)
+買菜||mǎicài|to buy groceries
+分數||fēnshù|score; grade
+得到||dédào|to get; to obtain
+不夠||búgòu|not enough
+過馬路||guò mǎlù|to cross the street
+做功課||zuò gōngkè|to do homework
+進來||jìnlái|to come in
+請進||qǐngjìn|please come in
+進去||jìnqù|to go in
+教書||jiāoshū|to teach (as a job)
+安靜||ānjìng|quiet
+散步||sànbù|to take a walk
+不但||búdàn|not only
+一邊||yìbiān|while (doing two things at once)
+或者||huòzhě|or
+而是||érshì|but rather
+只要||zhǐyào|as long as
+只有||zhǐyǒu|only (if)
+不管||bùguǎn|no matter
+除了||chúle|besides; except
+以外||yǐwài|other than; apart from
+另外||lìngwài|in addition; besides
+為了||wèile|in order to; for
+報告||bàogào|report
+資料||zīliào|information; data
+查||chá|to look up; to check
+流利||liúlì|fluent
+價錢||jiàqián|price
+警察||jǐngchá|police; police officer
+右轉||yòuzhuǎn|to turn right
+博物館||bówùguǎn|museum
+價格||jiàgé|price
+了解||liǎojiě|to understand; to find out
+參觀||cānguān|to visit (a place)
+通常||tōngcháng|usually
+消息||xiāoxí|news; information
+尤其||yóuqí|especially
+合適||héshì|suitable
+試穿||shìchuān|to try on
+商品||shāngpǐn|goods; product
+功能||gōngnéng|function
+浴室||yùshì|bathroom
+洗碗||xǐwǎn|to wash the dishes
+洗車||xǐchē|to wash a car
+換衣服||huàn yīfu|to change clothes
+吹頭髮||chuī tóufǎ|to blow-dry one's hair
+種花||zhònghuā|to plant flowers
+口味||kǒuwèi|flavor
+日子||rìzi|days; life
+檢查||jiǎnchá|to check; to examine
+換錢||huànqián|to exchange money
+寄信||jìxìn|to mail a letter
+還書||huánshū|to return a book
+動物園||dòngwùyuán|zoo
+羊||yáng|sheep; goat
+衣櫃||yīguì|wardrobe
+安排||ānpái|to arrange
+發音||fāyīn|pronunciation
+生活||shēnghuó|life; to live
+方式||fāngshì|way; manner
+語法||yǔfǎ|grammar
+生詞||shēngcí|new words; vocabulary
+主人||zhǔrén|owner; host

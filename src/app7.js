@@ -98,7 +98,8 @@ function runQuiz(cfg) {
     if (q.after) q.after(ok, yours);
     if (q.cat) catAnswer(q.cat, ok);
     const ms = o.ms ?? (R.qt0 ? performance.now() - R.qt0 : null);
-    const ad = adaptRecord(q, ok, ms, !!(o.assist ?? R.assist), o.conf);
+    // a typed answer with the right letters but a wrong tone (o.half) counts as "hard" for the memory model, but as wrong in the session
+    const ad = adaptRecord(q, ok || !!o.half, ms, o.half ? true : !!(o.assist ?? R.assist), o.conf);
     trackAnswer(q, ok, { ms, assist: !!(o.assist ?? R.assist), yours, blank: o.blank });
     if (ok) { R.right++; R.combo++; R.best = Math.max(R.best, R.combo); questEvent('combo', R.combo, true); if (q.cat === 'listen') questEvent('listen'); }
     else {
@@ -153,7 +154,7 @@ function runQuiz(cfg) {
     const tot = Math.max(R.total, qs.length);
     const pct = R.i / tot * 100;
     const canLater = (cfg.mock || cfg.allowLater) && !q.laterUsed && R.i < qs.length - 1 && q.kind !== 'teach';
-    el.innerHTML = `<div class="sess ${cfg.exam ? 'exam' : ''}">
+    el.innerHTML = `<div class="sess ${cfg.exam ? 'exam' : ''} ${q.kind === 'type' ? 'vvfit' : ''}">
       <div class="sess-top"><button class="sx" id="rquit" aria-label="Quit">${IC.x}</button>
         <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${prevPct}%"></i></div>${topRight()}</div>
       <div class="sess-main"><div class="qwrap q-${q.kind} ${q.hidePy ? 'hidepy' : ''}">
@@ -169,7 +170,7 @@ function runQuiz(cfg) {
     // every Chinese word in the question can be tapped in practice: pinyin first, then the meaning (both count as a peek)
     if (practice && canTokPrompt(q)) { const n0 = $$('.tok', el).length; tokPrompt($('.qprompt', el)); if (!q.hidePy && $$('.tok', el).length > n0) $('.qprompt', el).insertAdjacentHTML('afterend', '<p class="tiny faint hint-line">Tap a word for its pinyin, tap again for its meaning.</p>'); }
     R.qt0 = performance.now() + (q.say ? 1200 : 0);
-    ({ mc: renderMC, order: renderOrder, bank: renderBank, teach: renderTeach, write: renderWrite })[q.kind](q);
+    ({ mc: renderMC, order: renderOrder, bank: renderBank, teach: renderTeach, write: renderWrite, type: renderType })[q.kind](q);
   }
   function quit() {
     if (!R.log.length) return exitTo();
@@ -180,11 +181,11 @@ function runQuiz(cfg) {
     if (cfg.hearts && !cfg.exam && R.hearts <= 0) return outOfHearts();
     R.i++; render();
   }
-  function sheet(ok, q, detail = '') {
+  function sheet(ok, q, detail = '', title = null) {
     const foot = $('#foot', el); if (!foot) return;
     foot.classList.add(ok ? 'ok' : 'no');
-    const [zh, en] = ok ? pick(PRAISE) : pick(OOPS);
-    const extra = (ok ? (SHOW_RIGHT.has(q.cat) ? (q.explain || '') : '') : (q.explain || '') + (q.k && W[q.k] && q.kind !== 'write' ? trickMiniHTML(W[q.k]) : '')); // a wrong answer shows the word's memory trick
+    const [zh, en] = title || (ok ? pick(PRAISE) : pick(OOPS));
+    const extra = (ok ? (SHOW_RIGHT.has(q.cat) ? (q.explain || '') : '') : (q.explain || '') + (q.k && W[q.k] && q.kind !== 'write' && q.kind !== 'type' ? trickMiniHTML(W[q.k]) : '')); // a wrong answer shows the word's memory trick
     $('#footMsg', el).innerHTML = `<div class="fm-mascot">${mascotSVG({ mood: ok ? 'happy' : 'sad', size: 58 })}</div>
       <div class="fm-text"><b class="fm-title"><span class="han">${zh}</span> ${en}</b>${detail || extra ? `<div class="fm-detail">${detail}${extra}</div>` : ''}</div>`;
     const cta = $('#cta', el); cta.textContent = 'Continue'; cta.disabled = false; cta.classList.toggle('red', !ok); cta.onclick = next;
@@ -218,8 +219,22 @@ function runQuiz(cfg) {
       b.textContent = plv[i] === 1 ? '意' : '✓'; b.classList.toggle('s1', plv[i] === 1); b.disabled = plv[i] >= 2; sfx('tap');
     });
     const btns = $$('.opt', body);
+    if (q.l2) { // listening part 2: the three sentences are only heard, one after another; each choice can be played again
+      const playAll = async () => {
+        for (let i = 0; i < btns.length; i++) {
+          if (RUN !== R || R.cur !== q) return;
+          btns.forEach((b, j) => b.classList.toggle('playing', j === i));
+          const ok = await speak(q.opts[i]); btns[i].classList.remove('playing');
+          if (!ok) return;
+          await new Promise(r => setTimeout(r, 450));
+        }
+      };
+      setTimeout(playAll, 350);
+      const pa = $('[data-l2all]', el); if (pa) pa.onclick = () => { sfx('tap'); playAll(); };
+    }
     const choose = i => {
       if (answered) return;
+      if (q.l2 && practice) { btns.forEach(b => b.classList.remove('playing')); speak(q.opts[i]); }
       sel = i; btns.forEach((b, j) => b.classList.toggle('chosen', j === i)); sfx('tap');
       if (cfg.fast) return check();
       ctaEl().disabled = false;
@@ -298,16 +313,18 @@ function runQuiz(cfg) {
     const nB = q.ans.length, fill = Array(nB).fill(-1);
     let act = 0, answered = false, showPy = false;
     let mode = practice ? (S.set.hint || 'tap') : 'off';
-    const helped = new Set(), rev = q.bank.map(() => 0);
-    const lvlOf = i => mode === 'all' ? 2 : mode === 'off' ? 0 : Math.max(rev[i], mode === 'smart' ? hintLevel(q.bank[i]) : 0);
-    const chipHTML = (w, i) => { const x = wordInfo(w); const l = lvlOf(i); if (l >= 2) helped.add(i);
+    const helped = new Set(), rev = q.bank.map(() => 0), CL = !!q.clauses, TOP = CL ? 1 : 2; // sentence parts: one peek (the pinyin)
+    const lvlOf = i => mode === 'all' ? TOP : mode === 'off' ? 0 : Math.max(rev[i], mode === 'smart' && !CL ? hintLevel(q.bank[i]) : 0);
+    const chipHTML = (w, i) => { const l = lvlOf(i); if (l >= TOP) helped.add(i);
+      if (CL) return `<span class="bcw" data-ci="${i}"><button class="bchip cl h${l}" data-i="${i}"><b>${LT[i]}</b><span class="bw"><span class="han">${esc(w)}</span><span class="bpy">${esc(pyOfText(w))}</span></span></button>${practice && mode !== 'all' ? `<button class="bpeek s${l}" data-pi="${i}" aria-label="${l ? 'Already shown:' : 'Show the pinyin of'} part ${LT[i]}" ${l ? 'disabled' : ''}>${l ? '✓' : '拼'}</button>` : ''}</span>`;
+      const x = wordInfo(w);
       const isNew = practice && x.k && stageOf(x.k) === 0;
       return `<span class="bcw" data-ci="${i}"><button class="bchip h${l}" data-i="${i}"><b>${LT[i]}</b><span class="bw"><span class="han">${esc(w)}</span><span class="bpy">${esc(phon(x.p))}</span><span class="ben">${esc(shortEn(x.e))}</span></span></button>${practice && mode !== 'all' ? `<button class="bpeek s${l}" data-pi="${i}" aria-label="${l === 0 ? 'Show the pinyin of' : l === 1 ? 'Show the meaning of' : 'Already shown:'} ${esc(w)}" ${l >= 2 ? 'disabled' : ''}>${l === 0 ? '拼' : l === 1 ? '意' : '✓'}</button>` : ''}${isNew ? '<i class="bnew">new</i>' : ''}</span>`; };
     const blank = k => `<button class="blank" data-b="${k}" aria-label="Blank ${k + 1}"><span class="bn">${k + 1}</span><span class="bv"></span></button>`;
     const main = q.layout === 'pics'
       ? `<div class="picgrid">${q.items.map((it, k) => `<div class="picitem"><div class="pic">${picHTML(it)}</div>${blank(k)}</div>`).join('')}</div>`
-      : `<div class="bklines hidepy">${q.lines.map(([sp, parts], li) => `<div class="bkl"><span class="bks">${esc(sp)}${sp ? (/^\d+$/.test(sp) ? '.' : '：') : ''}</span><span class="bkt">${parts.map(p => p[0] ? blank(p[1]) : ruby(p[1])).join('')}${q.en && q.en[li] ? `<span class="bken" hidden>${esc(q.en[li])}</span>` : ''}</span></div>`).join('')}</div>`;
-    body.innerHTML = `<div class="bankwrap"><div class="bankbar" id="bankbar">${q.bank.map(chipHTML).join('')}</div>
+      : `<div class="bklines hidepy ${CL ? 'clauses' : ''}">${q.lines.map(([sp, parts], li) => `<div class="bkl"><span class="bks">${esc(sp)}${sp ? (/^\d+$/.test(sp) ? '.' : '：') : ''}</span><span class="bkt">${parts.map(p => p[0] ? blank(p[1]) : ruby(p[1])).join('')}${q.en && q.en[li] ? `<span class="bken" hidden>${esc(q.en[li])}</span>` : ''}</span></div>`).join('')}</div>`;
+    body.innerHTML = `<div class="bankwrap ${CL ? 'clauses' : ''}"><div class="bankbar ${CL ? 'clauses' : ''}" id="bankbar">${q.bank.map(chipHTML).join('')}</div>
       ${practice ? `<div class="bktools"><span class="tiny faint bkt-l">Hints</span><div class="seg sm" role="group" aria-label="Hints on the word bank">${[['tap', 'Tap to peek'], ['smart', 'Smart'], ['all', 'All']].map(([v, l]) => `<button data-hm="${v}" aria-pressed="${mode === v}">${l}</button>`).join('')}</div>
         <button class="btn sm ghost" id="bkwords">${IC.lessons}<span>Word list</span></button>${q.layout === 'pics' ? '' : `<button class="btn sm ghost" id="bkpy">拼音</button>`}${q.en ? `<button class="btn sm ghost" id="bken">EN</button>` : ''}</div>` : ''}</div>
       ${main}<div class="row" style="justify-content:flex-end"><span class="small faint" id="bkleft"></span></div>
@@ -323,11 +340,11 @@ function runQuiz(cfg) {
     blanks.forEach((b, k) => b.onclick = () => { if (answered) return; if (k === act && fill[k] >= 0) fill[k] = -1; act = k; paint(); });
     const put = i => { if (answered) return; if (act < 0 || act >= nB) act = nextEmpty(-1); if (act < 0) act = 0; fill[act] = i; sfx('tap'); const n = nextEmpty(act); act = n < 0 ? act : n; paint(); };
     const peekChip = i => {
-      const l = lvlOf(i); if (l >= 2 || answered) return;
+      const l = lvlOf(i); if (l >= TOP || answered) return;
       const x = wordInfo(q.bank[i]);
       rev[i] = l + 1;
       if (x.k) notePeek(x.k, rev[i] === 1 ? 'p' : 'm');
-      if (rev[i] === 1) speak(q.bank[i]); else helped.add(i);
+      if (rev[i] === 1) speak(q.bank[i]); if (rev[i] >= TOP) helped.add(i);
       sfx('tap');
       const wrap = $(`.bcw[data-ci="${i}"]`, body); wrap.outerHTML = chipHTML(q.bank[i], i);
       bindChips(); paint();
@@ -352,6 +369,12 @@ function runQuiz(cfg) {
     const context = k => {
       if (q.layout === 'pics') return `<div class="pbox" style="justify-content:flex-start">${picHTML(q.items[k])}</div>`;
       const line = q.lines.find(([, parts]) => parts.some(p => p[0] && p[1] === k));
+      if (CL) { // only the sentence around the blank
+        const parts = line[1], i = parts.findIndex(p => p[0] && p[1] === k); let a = '', b = '';
+        for (let j = i - 1; j >= 0; j--) { if (parts[j][0]) { a = '＿' + a; continue; } const t = plainZh(parts[j][1]), cut = Math.max(t.lastIndexOf('。'), t.lastIndexOf('！'), t.lastIndexOf('？')); if (cut >= 0) { a = t.slice(cut + 1) + a; break; } a = t + a; }
+        for (let j = i + 1; j < parts.length; j++) { if (parts[j][0]) { b += '＿'; continue; } const t = plainZh(parts[j][1]), m = t.search(/[。！？]/); if (m >= 0) { b += t.slice(0, m + 1); break; } b += t; }
+        return `<div class="han" style="font-size:1.1rem">${esc(a)}<u style="color:var(--pen)">＿＿</u>${esc(b)}</div>`;
+      }
       return `<div class="han" style="font-size:1.15rem">${line[0] && !/^\d+$/.test(line[0]) ? esc(line[0]) + '：' : ''}${line[1].map(p => p[0] ? (p[1] === k ? '<u style="color:var(--pen)">＿＿</u>' : '＿') : esc(plainZh(p[1]))).join('')}</div>`;
     };
     let warned = false;
@@ -390,6 +413,8 @@ function runQuiz(cfg) {
     KEYH = e => { if (e.target.closest('input,textarea')) return; const i = LT.toLowerCase().indexOf(e.key.toLowerCase()); if (!answered && e.key.length === 1 && i >= 0 && i < q.bank.length) { e.preventDefault(); put(i); } else if (e.key === 'Enter' && !answered) { e.preventDefault(); check(); } };
     paint();
   }
+  /* 打字: type the pinyin (the card is built in app16.js) */
+  function renderType(q) { typeCard($('#qbody', el), q, { R, cfg, practice, el, record, sheet, next, loseHeart, cta: ctaEl }); }
   function renderTeach(q) {
     const body = $('#qbody', el);
     body.innerHTML = q.html;
