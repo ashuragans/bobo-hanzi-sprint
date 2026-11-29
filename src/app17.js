@@ -5,6 +5,10 @@
    IV. a passage with a bank of sentence parts, one part does not fit (TT.unit.clauses, kind 'clause')
    unitTest2(['L11', 'L12']) builds a new test each time; t910Test() is the real Lessons 9–10 test (reading part as written). */
 const UT = TT.unit;
+/* the next class test (Lessons 11–12, Tuesday 1 December 2026): when the saved test date has passed, move it there, so
+   reviews are timed for it. Nothing changes once that day has passed too, or when the learner already set a later date. */
+const NEXT_TEST = '2026-12-01';
+try { if (daysLeft() < 0 && dayDiff(today(), NEXT_TEST) >= 0) { S.testDate = NEXT_TEST; save(); setTimeout(() => toast('Test date set to Tuesday 1 December — 第十一、十二課考試'), 1500); } } catch (e) {}
 const bigPic = (e, n = 2.3) => `<span style="font-size:${n}rem;line-height:1.15">${e}</span>`;
 const abcOf = (say, items) => [[bigPic(items[0][1]), items[0][0]], [bigPic(items[1][1]), items[1][0]], [bigPic(items[2][1]), items[2][0]]];
 const WHO = () => pick(['我', '他', '她', '我們', '我朋友', '我哥哥', '我妹妹']);
