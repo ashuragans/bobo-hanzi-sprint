@@ -21,6 +21,15 @@ async def check(p, tag):
     o = await p.evaluate(ta['OVERLAP_JS'])
     if o: errors.append(f'{tag} overlaps: {o}')
 
+async def drive(p, n=80):
+    """tg['drive'], but a level-up pop-up that opens in the middle of a click is closed and the session carries on"""
+    for _ in range(4):
+        try: return await tg['drive'](p, True, n)
+        except Exception as e:
+            if 'Timeout' not in type(e).__name__: raise
+            await tg['clear_modals'](p)
+    return 'stuck', {}
+
 PARTS = """(qs => ({ l1: qs.filter(q => q.cat === 'listen' && q.qtype !== 'listen2').length, l2: qs.filter(q => q.qtype === 'listen2').length,
   bank: qs.filter(q => q.kind === 'bank' && !q.clauses).length, clause: qs.filter(q => q.clauses).length, n: qs.length }))"""
 
@@ -30,7 +39,7 @@ async def main():
         for w, h, scheme in [(320, 700, 'light'), (390, 844, 'dark'), (1366, 900, 'dark')]:
             tag = f'[{w} {scheme}]'
             ctx = await b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme)
-            p = await ctx.new_page()
+            p = await ctx.new_page(); p.set_default_timeout(8000)
             p.on('pageerror', lambda e: errors.append(f'pageerror {w}: {e}'))
             p.on('console', lambda m: errors.append(f'console {w}: {m.text}') if m.type == 'error' and 'fonts' not in m.text and 'ERR_FAILED' not in m.text else None)
             await p.route('**/*', tg['route']); await p.goto(tg['URL']); await p.wait_for_timeout(800)
@@ -77,7 +86,7 @@ async def main():
             if await p.locator('.blank.right').count() != len(ans): errors.append(f'{tag} sentence parts marked wrong')
             await p.screenshot(path=f'{SHOTS}/clause_done_{w}.png', full_page=True); await check(p, tag + ' sentence parts done')
             await p.locator('#cta').click(); await p.wait_for_timeout(300)
-            res, kinds = await tg['drive'](p, True, 30)
+            res, kinds = await drive(p, 30)
             if res != 'finish': errors.append(f'{tag} session did not finish: {res} {kinds}')
             await tg['clear_modals'](p)
             r = await p.evaluate("({ cl: S.qs.clause ? S.qs.clause[1] : 0, l2: S.qs.listen2 ? S.qs.listen2[1] : 0, qti: !!(QTI.clause && QTI.listen2 && TYPE_Q.clause() && TYPE_Q.listen2()) })")
@@ -91,7 +100,7 @@ async def main():
                 if not await p.locator(sel).count(): errors.append(f'{tag} Tests page has no {sel}')
             await check(p, tag + ' Tests page'); await p.screenshot(path=f'{SHOTS}/tests_{w}.png')
             await p.locator('#u1112_short').check(); await p.locator('#u1112_exam').click(); await p.wait_for_timeout(500)
-            res, kinds = await tg['drive'](p, True, 60)
+            res, kinds = await drive(p, 60)
             if res != 'finish': errors.append(f'{tag} the Lessons 11–12 test did not finish: {res} {kinds}')
             await tg['clear_modals'](p)
             r = await p.evaluate("S.mocks.filter(m => m.type === 'u1112').length")
@@ -108,13 +117,13 @@ async def main():
                 errors.append(f'{tag} TOCFL A2 mock: {r}')
             await tg['clear_modals'](p); await p.evaluate("go('test')"); await p.wait_for_timeout(300); await tg['clear_modals'](p)
             await p.locator('#a2_short').check(); await p.locator('#a2_prac').click(); await p.wait_for_timeout(500)
-            res, kinds = await tg['drive'](p, True, 80)
+            res, kinds = await drive(p, 80)
             if res != 'finish': errors.append(f'{tag} the A2 mock did not finish: {res} {kinds}')
             await tg['clear_modals'](p)
             for qt, make in [('a2read', 'qA2Read(A2.read[3], 1)'), ('a2dlg', 'qA2Dialog(A2.dialogs[2])'), ('a2pic', 'qRead2(UT.listen2[5])')]:
                 await p.evaluate(f"runQuiz({{ title: 'A2', qs: [{make}], back: () => go('test') }})"); await p.wait_for_timeout(500)
                 await p.screenshot(path=f'{SHOTS}/{qt}_{w}.png'); await check(p, f'{tag} A2 {qt}')
-                res, kinds = await tg['drive'](p, True, 10)
+                res, kinds = await drive(p, 10)
                 if res != 'finish': errors.append(f'{tag} A2 {qt} question did not finish: {res}')
                 await tg['clear_modals'](p)
             await p.evaluate("go('grammar', { g: 'g_a2_suiran' })"); await p.wait_for_timeout(300)
