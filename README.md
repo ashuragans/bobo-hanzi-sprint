@@ -7,6 +7,11 @@ writing practice, listening, and teacher-style tests, with an adaptive Smart rev
 three spoken sentences, word banks on the book's dialogues, passages with sentence parts), a redo of the real Lessons 9–10
 test, and a **TOCFL A2** mock (the course goal) with the conjunction and preposition drills from the class sheets.
 
+**Sync and app:** 我的 Me → 存檔 Save → **Turn on sync** gives a code; type it on your other device (I have a sync code) and
+your progress follows you everywhere. On iPhone, Safari → Share → **Add to Home Screen** makes Bobo an app that works offline
+(on Android, Chrome offers **Install app**). Sync needs a free Upstash Redis database connected once in Vercel (Storage →
+Upstash for Redis → Connect → Redeploy); the Save tab shows the steps until it is there.
+
 **Voice:** Settings ⚙️ → Chinese voice lists the voices on your device, best first, with a ▶ sample. On an iPhone, get the
 natural 美佳 voice: Settings → Accessibility → Spoken Content → Voices → Chinese (Taiwan) → Meijia (Enhanced or Premium).
 

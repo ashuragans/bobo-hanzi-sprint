@@ -8,13 +8,14 @@ The class has two goals: a test on the book every two lessons (the newest format
 pictures, listening picture + three sentences, word banks on the book's dialogues, passages with sentence parts; see
 app17 and content8.py), and the **TOCFL A2** (Band A Level 2) exam, the course goal (content9.py, the A2 mock in app17).
 
-The site is static. Vercel serves the `public/` folder as is. There is no server and no build on Vercel.
+The site is static: Vercel serves the `public/` folder as is, with no build. The one exception is `api/sync.js`, a small Vercel
+Function that keeps a copy of the learner's progress for sync between devices (Upstash Redis, connected in the Vercel dashboard).
 
 ## Golden rules
 
 1. **Never edit `public/index.html` or `generated/` by hand.** They are produced by the scripts. Change `src/` or `content/`, then rebuild.
 2. **Always rebuild and commit the result.** After changing `src/`, run `python scripts/assemble.py`. After changing `content/`, run `python scripts/build.py` (it also assembles). Commit `public/index.html` (and `generated/data.js`, `public/strokes.json` if they changed). Vercel only serves what is committed.
-3. **Never break saved progress.** Progress lives in the browser's localStorage under the key `hanzi-sprint-v1` (state object `S`, `src/app1.js`). Add new fields with a default in `defState()` and a repair line in `normalize()`. Never rename or remove fields, and never change `LS_KEY`. Backup codes (`HZS1:` + base64 JSON, Me → Save) must keep restoring.
+3. **Never break saved progress.** Progress lives in the browser's localStorage under the key `hanzi-sprint-v1` (state object `S`, `src/app1.js`). Add new fields with a default in `defState()` and a repair line in `normalize()`. Never rename or remove fields, and never change `LS_KEY`. Backup codes (`HZS1:` + base64 JSON, Me → Save) must keep restoring. Sync (app18) sends the whole `S` to other devices, so a field must make sense on another device too (S.set.voice falls back to the best voice when that device lacks it). Every change goes through `save()`, which also schedules the sync push.
 4. **Keep the teacher's real tests exactly as written:** `LAST_BANKS`, `LAST_ORDERS`, `LAST_PICS` (the earlier test) and the `MID_*` sets (the midterm, reading part) in `content/content3.py`, and `T910_*` (the Lessons 9–10 test, reading part) in `content/content8.py`. The practice-sheet sets (`ps*` in content8.py) are also as the teacher wrote them.
 5. **No giveaways.** In word-bank and cloze sets, an answer must not appear anywhere else in the same set: not in another line, not in the prompt. The generator (`genBank`, `qSentCloze` in `src/app10.js`) enforces this. Hand-written sets in `content3.py` must follow it too; build.py checks the new dialogue banks `U_BANKS` in content8.py.
 6. **Works on phone and desktop with no overlaps** from 320 px to 1920 px wide, light and dark mode. Use the CSS tokens in `:root` (`src/style.css`) and never hard-code colours.
@@ -102,6 +103,16 @@ src/                 app code, concatenated in numeric order (app1 … app15) in
                      the paper's pictures, T910_L1 + LISTEN2 items with t910 numbers; reading part as written). Test nodes L10-8 / L12-8
                      on the path. TOCFL A2: a2Test() (listening pictures, picture + sentences, dialogues qA2Dialog; reading picture →
                      sentence qRead2, a passage, conjunction/preposition drills (DRILLS with set 'conj' / 'prep'), notices qA2Read)
+  app18.js           sync between devices + the app. Sync: Me → Save → Turn on sync gives a code BOBO-XXXX-XXXX-XXXX-XXXX (also a QR
+                     code and a #sync=CODE link); the other device types it (I have a sync code). The server only sees sha256(code).
+                     Newest copy wins by S.updatedAt: syPull() when the page opens / comes back / goes online, syncPush() 2 s after
+                     save(), at once when hidden; a newer copy arriving during a session (RUN) waits in SY.pending. The code lives in
+                     localStorage 'hanzi-sprint-sync', never in S or backups. Off inside claude.ai (window.claude has its own sync).
+                     App: registers public/sw.js (https only, not under webdriver), install help (iPhone Safari: Share → Add to Home
+                     Screen; Chrome/Edge: beforeinstallprompt). On iPhone the Home Screen app has its own storage: sync joins them
+api/sync.js          the sync server (Vercel Function, no dependencies): GET/PUT/DELETE /api/sync?id=<sha256 hex>; keeps the newest copy
+                     (an older PUT gets 200 {newer} unless force); 503 until Upstash Redis is connected (KV_REST_API_URL/TOKEN)
+public/sw.js         service worker: page network-first (new versions show at once), strokes/icons cached, CDN cache-first, /api never
 content/
   content.py         Lessons 1–3 (from the class slides), GRAMMAR, DRILLS, READING, ROUTINE, MNEMO
   content2.py        Lessons 4–6 (book word lists; L4–5 practice dialogues written for this site; L6 dialogues, words and exercises from the class slides), more grammar and drills
@@ -140,8 +151,12 @@ tests/               Playwright tests + run_all.py
   dialogue banks per lesson, from the book's dialogues), `U_CLAUSES` (passages with sentence parts and one extra part) and
   `LISTEN2` pictures for each lesson; add listening picture generators to `LGEN_L` (app17); a card on the Tests page (vTest,
   app6: `unitTest2(['L13', 'L14'])`, type 'u1314' in `typeName`), a path node like L12's in `UNITS` (app8) and a plan task (app2).
+- **Sync setup (once, by the site owner):** Vercel → the project → Storage → Create Database → Upstash for Redis (Free) →
+  Connect to the project (all environments) → Redeploy. Without it the Save tab shows these steps and sync stays off.
+  Test locally with `tests/test_sync.py` (a stand-in server; no database needed).
+- **Changing sw.js:** bump `VERSION`. Never cache `/api/`. The page is network-first, so content updates need no SW change.
 - **Chinese voice:** `voiceRank()` in app1 orders the device's voices (natural/premium/enhanced first, Taiwan before Mainland,
-  never Cantonese, the iOS "Eloquence" joke voices last); `S.set.voice` is the one picked in Settings (voiceListHTML / voiceHelpHTML in app2).
+  never Cantonese, the iOS "Eloquence" joke voices last); `rankVoices()` keeps each voice once (iPhones list some twice); `S.set.voice` is the one picked in Settings (voiceListHTML / voiceHelpHTML in app2).
 - **Add a teacher-style word bank or cloze set:** add to `BANKS`/`CLOZE` in `content3.py`, using `＿＿` for blanks. `ans` lists one answer, or a list of accepted answers, per blank. Then run `build.py`.
 - **New question type:** write a generator that returns the same shape as its neighbours (`mcq(...)` in app4, or the session item kinds in app7). Register it where it should appear: `LADDER`/`qFor` in app9 for adaptive practice, or a node in `NODES` (app8) for the learning path. Give it a `qt` (or `cat`) that `qtypeOf()` maps to an entry in `QTI` (app14) so its answers are recorded and the coach can advise on it; add a `TYPE_Q` generator so Smart review can practise it. If it comes from a fixed pool, set `q.sig` and teach `missQ()` to rebuild it, so misses go into the mistake notebook. Set `noPeek: true` where peeking would give the answer away (choices are already not peekable for listening and pinyin questions).
 - **Change difficulty or adaptivity:** see `learn()`, `dialStep()`, `qFor()`, `wordPriority()` in app9. Peeking at pinyin or meaning counts as half-knowing a word and fades over about 3 days (`peekScore`). Smart review (`startSmart`) mixes in due mistakes (`missDue`), mix-ups, weak grammar (`weakGrammar`, by S.ga accuracy) and the weakest question types (`weakTypes`) every 2nd–3rd question.

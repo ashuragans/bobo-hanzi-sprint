@@ -499,8 +499,8 @@ function wardrobe(T) {
   $('#buyFreeze', T).onclick = () => { if (S.pearls < 50) { toast('You need ' + (50 - S.pearls) + ' more pearls'); return; } S.pearls -= 50; S.freeze = (S.freeze || 0) + 1; save(); hud(); sfx('coin'); toast('Streak freeze ready'); wardrobe(T); };
 }
 function saveTab(T) {
-  T.innerHTML = `<div class="grid2"><div class="card stack"><h3>Your progress is saved automatically</h3>
-      <p class="small">${CLOUD.state === 'on' ? '✓ Saved to your Claude account — open this page on your phone or computer and your progress follows you.' : CLOUD.state === 'readonly' ? 'This copy is view-only, so progress is saved in this browser only.' : '✓ Saved in this browser. Use a backup code to move your progress to another device.'}</p>
+  T.innerHTML = `<div class="grid2">${syncCardHTML()}${appCardHTML()}<div class="card stack"><h3>Your progress is saved automatically</h3>
+      <p class="small">${CLOUD.state === 'on' ? '✓ Saved to your Claude account — open this page on your phone or computer and your progress follows you.' : CLOUD.state === 'readonly' ? 'This copy is view-only, so progress is saved in this browser only.' : SY.id ? '✓ Saved in this browser and synced to your other devices.' : '✓ Saved in this browser. Turn on sync, or use a backup code, to move your progress to another device.'}</p>
       <p class="tiny faint">Last saved ${S.updatedAt ? new Date(S.updatedAt).toLocaleString() : '—'}</p>
       <button class="btn3d sky" id="bkCopy">Copy backup code</button><textarea class="input" id="bkOut" rows="3" readonly hidden aria-label="Backup code"></textarea></div>
     <div class="card stack"><h3>Restore from a backup code</h3><p class="small muted">Paste a code from another device. This replaces the progress on this one.</p>
@@ -517,10 +517,11 @@ function saveTab(T) {
     try {
       if (!raw.startsWith('HZS1:')) throw 0;
       const obj = JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));
-      modal(`<h2>Replace progress on this device?</h2><p class="muted">The backup has ${obj.xp || 0} XP and ${Object.keys(obj.cards || {}).length} words practiced.</p>`, [['Restore', 'primary', () => { closeModal(); S = normalize(obj); loadCustom(); S.updatedAt = Date.now(); saveLocal(); cloudPush(true); hud(); toast('Progress restored'); go('learn'); }], ['Cancel', 'ghost', null]]);
+      modal(`<h2>Replace progress on this device?</h2><p class="muted">The backup has ${obj.xp || 0} XP and ${Object.keys(obj.cards || {}).length} words practiced.</p>`, [['Restore', 'primary', () => { closeModal(); S = normalize(obj); loadCustom(); S.updatedAt = Date.now(); saveLocal(); cloudPush(true); if (SY.id) syPushNow(true); hud(); toast('Progress restored'); go('learn'); }], ['Cancel', 'ghost', null]]);
     } catch (e) { toast('That code doesn\'t look right — copy the whole thing, starting with HZS1:'); }
   };
   $('#openSet', T).onclick = openSettings;
+  bindSyncCards(T);
 }
 
 /* ============================================================ PRACTICE HUB */
