@@ -110,7 +110,7 @@ content/
   content5.py        Lesson 8 這條裙子真好看: the book's two dialogues + reading, practice texts from the slides and the book's classroom activities,
                      11 grammar points (好/難+V, 因為…所以…, 吧?, VV看, 快要…了, 真/真的, 怕, 以前/以後, 開/關, 時間, 對了/沒關係), the slides' clothes words
   content6.py        Lessons 9 我的中文課 and 10 最近感冒的人很多: the book's dialogues + readings, practice texts from the class slides, grammar, drills
-  content7.py        Lessons 11 你們是怎麼認識的？ and 12 你想做什麼工作？ (L12 dialogue 2 and reading from the slides: the book pages were missing)
+  content7.py        Lessons 11 你們是怎麼認識的？ and 12 你想做什麼工作？ (book pages 242–289: every dialogue and reading checked word for word)
   content8.py        the new unit-test format: T910_BANKS / T910_CLAUSES = the real Lessons 9–10 test (do not change), U_BANKS (book-dialogue
                      word banks, no giveaways), U_CLAUSES (passages with sentence parts, one part extra), the practice sheets (CLOZE ps*),
                      LISTEN2 (picture + three sentences, the first is true; t910 = its number on the real test) → DATA.tests.unit
