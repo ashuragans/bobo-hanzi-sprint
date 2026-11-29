@@ -622,3 +622,33 @@ L12|事情|shìqíng|N|affair; matter; event; M: 件
 L12|準時|zhǔnshí|Vs|on time
 L12|上班|shàngbān|V-sep|to go to work
 L12|下班|xiàbān|V-sep|to get off duty
+L12|麵包|miànbāo|N|bread
+L12|辛苦|xīnkǔ|Vs|hard; tough (life, work)
+L12|而且|érqiě|Conj|moreover
+L12|同事|tóngshì|N|colleague
+L12|對|duì|Prep|to; treating (a person)
+L12|成績|chéngjī|N|grades
+L12|過|guò|Ptc|particle indicating experience
+L12|夠|gòu|Vs-pred|enough
+L12|遲到|chídào|Vp|to come late
+L12|準備|zhǔnbèi|V|to prepare
+L12|小時|xiǎoshí|N|hour
+L12|鐘頭|zhōngtóu|N|hour
+L12|分鐘|fēnzhōng|M|minute
+L12|節目|jiémù|N|(TV) program or show
+L12|父母|fùmǔ|N|parents
+L12|父親|fùqīn|N|father
+L12|母親|mǔqīn|N|mother
+L12|兒子|érzi|N|son
+L12|女兒|nǚér|N|daughter
+L12|談|tán|V|to talk
+L12|談話|tánhuà|V-sep|to have a conversation
+L12|自己|zìjǐ|N|oneself
+L12|結婚|jiéhūn|Vp-sep|to get married
+L12|重要|zhòngyào|Vs|important
+L12|冷氣|lěngqì|N|air conditioning
+L12|冷氣機|lěngqìjī|N|air conditioner
+L12|辦公室|bàngōngshì|N|office
+L12|還|hái|Adv|also; in addition
+L12|工廠|gōngchǎng|N|factory
+L12|工人|gōngrén|N|worker

@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Lessons 11 你們是怎麼認識的？ (How did you meet?) and 12 你想做什麼工作？ (What job do you want?): the book's dialogues,
-reading, words and grammar (時代華語 1 第11、12課 — the book pages for Lesson 12's second dialogue and reading were not in the
-scan, so those two texts come from the class slides) and the class slides (認識 / 知道, 已經 / 還沒, 送 / 給 / 送給, 是…的, 然後,
+reading, words and grammar (時代華語 1 第11、12課, pages 242–289, every text checked against the book's pages) and the class slides (認識 / 知道, 已經 / 還沒, 送 / 給 / 送給, 是…的, 然後,
 留 / 留言 / 留下來, 回答 / 答案, 聊天, 差不多, 見面, 決定, 了沒有？, 經驗, 這樣 / 一樣, 奇怪, 辦法, 客氣, 打算, 約, 再 / 又,
 等…再…, 給 + 人 + V, the reading questions; 參加, 畫, 別的 / 其他的, 當, 記者, 銀行, 用 / 有用 / 沒用 / 不用 / 好用, 畢業, 事情 /
 有事 / 沒事, 準時, 辛苦, 同事, 對 + 人, 對…有興趣, 對…來說, 成績, 過, 經過, 夠, 遲到, 準備, 節目, 自己, 結婚, 重要, 冷氣,
@@ -80,7 +79,7 @@ LESSONS += [
   "words": ("工作 怎麼 為什麼 參加 比賽 畫 畫畫 圖畫 牆 當 護理師 護士 用 使用 有用 沒用 不用 好用 記者 銀行 領錢 存錢 畢業 "
             "以後 以前 公司 老闆 事情 有事 沒事 發生 準時 上班 下班 長大 教授 別的 其他 "
             "麵包店 麵包 辛苦 辛苦了 而且 同事 同學 同班同學 對 興趣 對了 成績 過 經過 夠 不夠 遲到 準備 需要 睡 "
-            "節目 談 自己 父母 父親 母親 結婚 重要 快樂 錢 找 冷氣 冷氣機 辦公室 工廠 工人 年輕人 休息 舒服").split(),
+            "節目 談 談話 自己 父母 父親 母親 兒子 女兒 結婚 重要 快樂 錢 找 冷氣 冷氣機 辦公室 還 工廠 工人 年輕人 休息 舒服 小時 鐘頭 分鐘").split(),
   "texts": [
    {"title": "對話一 · 你想做什麼工作？ (What job do you want?)", "note": "From the book, Lesson 12.", "lines": [
      ["中明", "你昨天怎麼沒來上課？", "How come you didn't come to class yesterday?"],
@@ -92,7 +91,7 @@ LESSONS += [
      ["中明", "我以前想當大公司的老闆，可是老闆要做的事情太多，現在覺得當醫生比較好。那你想做什麼？", "I used to want to be the boss of a big company, but bosses have too much to do. Now I think being a doctor is better. And you?"],
      ["國安", "當醫生很不錯，但是太忙了，我只想每天可以準時上班、下班。", "Being a doctor is great, but it's too busy. I just want to start and finish work on time every day."],
    ]},
-   {"title": "對話二 · 在麵包店工作 (Working at a bakery)", "note": "From the class slides, Lesson 12 (the book pages for this dialogue were not in the scan).", "lines": [
+   {"title": "對話二 · 在麵包店工作 (Working at a bakery)", "note": "From the book, Lesson 12.", "lines": [
      ["中明", "國安，你每天下課以後都要去麵包店工作，辛苦嗎？", "Guoan, you go to work at the bakery after class every day — is it hard?"],
      ["國安", "不辛苦。我很喜歡這個工作，因為可以學怎麼做麵包，而且同事也都對我很好。", "Not at all. I really like the job, because I can learn how to make bread, and my co-workers are all nice to me."],
      ["中明", "這樣你在學校的成績，不會有問題嗎？", "Won't that be a problem for your grades at school?"],
@@ -104,11 +103,11 @@ LESSONS += [
      ["中明", "兩個小時也可以嗎？那你們麵包店還需要人嗎？", "Two hours is OK? Then does your bakery need anyone else?"],
      ["國安", "不知道，我明天看到老闆的時候，幫你問他。", "I don't know. When I see the boss tomorrow, I'll ask for you."],
    ]},
-   {"title": "短文 · 工作 (Work)", "note": "From the class slides, Lesson 12 (the reading).", "lines": [
-     ["", "昨天我看了一個電視節目，有很多父母在節目上談自己的孩子。", "Yesterday I watched a TV program where lots of parents talked about their own children."],
+   {"title": "短文 · 工作 (Work)", "note": "From the book, Lesson 12 (the reading).", "lines": [
+     ["", "昨天我看了一個電視節目，有很多父母在節目上談自己的孩子，", "Yesterday I watched a TV program where lots of parents talked about their own children."],
      ["", "他們說現在年輕人覺得結不結婚不重要，快樂比較重要；找工作的時候，錢多不多不重要，重要的是喜不喜歡這個工作。", "They said young people now think getting married or not isn't important — being happy matters more. When they look for work, whether it pays a lot isn't important; what matters is whether they like the job."],
-     ["", "節目裡有人說，很多年輕人喜歡在有冷氣的辦公室裡工作，休息時間還可以喝咖啡、上網。", "Someone on the program said many young people like working in an air-conditioned office, where they can drink coffee and go online during breaks."],
-     ["", "工廠裡辛苦的工作沒人要做，所以工人常常不夠。", "Nobody wants the hard work in factories, so there are often not enough workers."],
+     ["", "節目裡有人說，很多年輕人喜歡在有冷氣的辦公室裡工作，休息時間還可以喝咖啡、上網，", "Someone on the program said many young people like working in an air-conditioned office, where they can drink coffee and go online during breaks."],
+     ["", "工廠裡辛苦的工作沒有人要做，所以工人常常不夠。", "Nobody wants the hard work in factories, so there are often not enough workers."],
      ["", "如果大家都只喜歡做舒服的工作，那辛苦的工作誰要做呢？", "If everyone only likes comfortable jobs, then who will do the hard ones?"],
    ]},
    {"title": "練習 · 當…的時候 (When I…)", "note": NOTE12, "lines": [
@@ -128,6 +127,12 @@ LESSONS += [
      ["", "這本書很有用。學中文對在台灣生活很有用。", "This book is very useful. Learning Chinese is very useful for living in Taiwan."],
      ["", "今天不用上課。你不用等我，我會晚一點到。", "There's no class today. You don't need to wait for me; I'll be a bit late."],
      ["", "你現在說什麼都沒用，他已經決定了。", "Whatever you say now is no use — he's already decided."],
+   ]},
+   {"title": "練習 · 我很喜歡學習語言 (V 過)", "note": "From the book, Lesson 12 (練習: read the article and answer).", "lines": [
+     ["", "我很喜歡學習語言，也很想去很多國家玩。", "I really like learning languages, and I want to visit lots of countries."],
+     ["", "我會說英文、中文、義大利文、德文跟法文，也學了一點兒日文跟印尼文。", "I can speak English, Chinese, Italian, German and French, and I've learned a little Japanese and Indonesian."],
+     ["", "我去義大利、德國、法國的時候，會說他們的語言，所以很有趣。", "When I go to Italy, Germany and France, I can speak their languages, so it's a lot of fun."],
+     ["", "我想做一個可以用很多語言的工作，當記者很不錯，希望以後能當一個有名的記者。", "I want a job where I can use lots of languages. Being a reporter would be great — I hope I can become a famous reporter one day."],
    ]},
   ],
   "grammar": ["g_yong_prep", "g_yiqian_yihou", "g_dang", "g_dui", "g_guo", "g_gou", "g_shiqing", "g_erqie", "g_zenme_more"],
@@ -199,7 +204,7 @@ GRAMMAR.update({
  "g_dang": {"t": "當 — to be (a job) · 當…的時候 — when …", "p": "當 + 職業　·　當 + clause + 的時候，…",
   "x": "當 + job = to work as, to become: 我想當老師, 她以前當過護士, 你以後想當什麼？ "
        "當…的時候 means 'when …': 當我小的時候，我住在台北. 當 can be left out: 我不舒服的時候，會去看醫生.",
-  "ex": [["我知道友美想當護理師。", "I know Youmei wants to be a nurse."], ["她以後想當記者。", "She wants to be a reporter in the future."], ["我以前想當大公司的老闆。", "I used to want to be the boss of a big company."],
+  "ex": [["天氣好的時候，我喜歡出去運動。", "When the weather is good, I like to go out and exercise."], ["在我們家，吃飯的時候，不可以用手機。", "In our family, no phones while we eat."], ["我心情不好的時候，都會聽音樂、跟朋友聊天。", "When I'm in a bad mood, I listen to music and chat with friends."], ["我知道友美想當護理師。", "I know Youmei wants to be a nurse."], ["她以後想當記者。", "She wants to be a reporter in the future."], ["我以前想當大公司的老闆。", "I used to want to be the boss of a big company."],
          ["A：你覺得我可以當老師嗎？B：如果你想當，一定有機會。", "Do you think I could be a teacher? — If you want to, you'll definitely get the chance."], ["她以前當過護士。", "She used to be a nurse."],
          ["當我小的時候，我住在台北。", "When I was little, I lived in Taipei."], ["當我第一次來台灣的時候，我覺得很熱。", "When I first came to Taiwan, I thought it was very hot."], ["當我不知道答案的時候，我會問老師。", "When I don't know the answer, I ask the teacher."]],
   "wr": [["我想做記者。", "我想當記者。", "To be a … (job): 當."]],
@@ -207,17 +212,20 @@ GRAMMAR.update({
  "g_dui": {"t": "對 — to, toward · 對…有興趣 · 對…來說 · 對 = right", "p": "對 + 人 + 很好　·　對 + N + 有興趣 / 有好處　·　對 + 人 + 來說，…",
   "x": "對 + person shows who you are nice to or speak to: 同事對我很好, 他對我說謝謝. 對 + thing + 很好 / 有好處 = good for: 運動對身體很好. "
        "對…有興趣 = interested in. 對…來說 = for someone, in someone's view: 對我來說，中文很難. On its own 對 means correct: 你說得對. 對了 = oh, by the way.",
-  "ex": [["我很喜歡這個工作，而且同事也都對我很好。", "I love this job, and my co-workers are all nice to me."], ["老師對學生說：明天要考試。", "The teacher said to the students: there's a test tomorrow."],
+  "ex": [["他常對我說：「我們應該要多運動、多喝水。」", "He often says to me: \"We should exercise more and drink more water.\""], ["常用手機對眼睛不好。", "Using your phone a lot is bad for your eyes."], ["他對我很好，常常幫我的忙。", "He's very good to me and often helps me."], ["我很喜歡這個工作，而且同事也都對我很好。", "I love this job, and my co-workers are all nice to me."], ["老師對學生說：明天要考試。", "The teacher said to the students: there's a test tomorrow."],
          ["運動對身體很好。", "Exercise is good for you."], ["學中文對我很有用。", "Learning Chinese is very useful to me."], ["我對中文有興趣。", "I'm interested in Chinese."],
          ["你對什麼運動有興趣？", "Which sports are you interested in?"], ["對我來說，家人最重要。", "For me, family is the most important."], ["對學生來說，準時上課很重要。", "For students, being on time for class is important."], ["你的答案是對的。", "Your answer is correct."]],
   "wr": [["我有興趣中文。", "我對中文有興趣。", "對 + thing + 有興趣."], ["對我說來，中文很難。", "對我來說，中文很難。", "對 + person + 來說."]],
   "tip": "對 + 人 很好 · 對 + N 有興趣 / 有好處 · 對 + 人 來說"},
  "g_guo": {"t": "V 過 — have done (before), ever · 經過 — pass by", "p": "S + V + 過 (+ O)　·　S + 沒 + V + 過 (+ O)　·　V 過 (O) 沒有？",
   "x": "過 after a verb says you have had that experience at some time: 我去過日本, 她坐過飛機. The negative is 沒 + V + 過: 我沒去過. Ask with V過…嗎？ or V過…沒有？ "
-       "Don't confuse it with 經過 (to pass by) or 過馬路 (to cross the road).",
+       "V 過 (O) 了 says something is already done, so there's no need to do it again: 我吃過早飯了 (I've already had breakfast), 她來過了 (she's already been). "
+       "This V過了 is only used in statements and questions, never with 沒. Don't confuse 過 with 經過 (to pass by) or 過馬路 (to cross the road).",
   "ex": [["我以前在餐廳上過班。", "I've worked at a restaurant before."], ["我去過日本。你看過這部電影嗎？", "I've been to Japan. Have you seen this movie?"],
          ["我學過英文，但是現在忘了很多。", "I've studied English, but I've forgotten a lot now."], ["她坐過飛機，但是沒有坐過高鐵。", "She's flown before, but never taken the high-speed rail."],
-         ["他沒聽過這首歌。", "He's never heard this song."], ["她以前當過護士。", "She used to work as a nurse."], ["我每天上班都會經過銀行。", "I pass the bank every day on my way to work."], ["過馬路要小心。", "Be careful crossing the road."]],
+         ["他沒聽過這首歌。", "He's never heard this song."], ["她以前當過護士。", "She used to work as a nurse."], ["我每天上班都會經過銀行。", "I pass the bank every day on my way to work."], ["過馬路要小心。", "Be careful crossing the road."],
+         ["很多台灣人去過日本，因為從台灣到日本不遠。", "Many Taiwanese have been to Japan, because it isn't far from Taiwan."], ["A：你吃過臭豆腐嗎？B：我還沒吃過，聽說很特別。", "Have you ever eaten stinky tofu? — Not yet; I hear it's very special."],
+         ["A：你要跟我們一起吃午飯嗎？B：我吃過了，你們去吃吧！", "Do you want to have lunch with us? — I've already eaten; you go ahead!"], ["A：他給大家寫了一張卡片，你們都看過了嗎？B：我看過了。", "He wrote everyone a card — have you all read it? — I have."]],
   "wr": [["我沒去過了日本。", "我沒去過日本。", "No 了 with 沒…過."], ["我過去日本。", "我去過日本。", "過 goes after the verb."]],
   "tip": "V 過 = have ever done · 沒 V 過 = have never done"},
  "g_gou": {"t": "夠 / 不夠 / 足夠 — enough", "p": "N + (不) 夠　·　V 得 (不) 夠　·　夠了！",
@@ -256,6 +264,15 @@ GRAMMAR["g_zhidao_renshi"]["ex"] = GRAMMAR["g_zhidao_renshi"]["ex"] + [["你們�
 GRAMMAR["g_song"]["ex"] = GRAMMAR["g_song"]["ex"] + [["這是他送我的卡片。", "This is the card he gave me."], ["我送給媽媽兩朵花。", "I gave Mom two flowers."], ["爸爸送孩子去學校。", "Dad takes the kids to school."], ["請給我一杯水。", "Please give me a glass of water."]]
 
 DRILLS += [
+ # the book's Lesson 12 exercises (pages 281–283)
+ {"k": "order", "g": "g_dui", "t": ["那家", "餐廳", "太遠", "了", "，", "對我們", "都", "不方便"], "a": ["那家餐廳太遠了，對我們都不方便"], "en": "That restaurant is too far; it's inconvenient for all of us."},
+ {"k": "order", "g": "g_dui", "t": ["他", "昨天", "對我", "說了很多話", "，", "可是", "有的", "我不太懂"], "a": ["他昨天對我說了很多話，可是有的我不太懂", "昨天他對我說了很多話，可是有的我不太懂"], "en": "He said a lot to me yesterday, but I didn't understand some of it."},
+ {"k": "order", "g": "g_dui", "t": ["運動", "對身體", "很好", "，", "吃", "太多甜點", "對身體", "不好"], "a": ["運動對身體很好，吃太多甜點對身體不好"], "en": "Exercise is good for you; eating too many sweets is bad for you."},
+ {"k": "order", "g": "g_dui", "t": ["李太太", "對", "李先生", "很好", "，", "常常要他", "下班", "以後", "多休息"], "a": ["李太太對李先生很好，常常要他下班以後多休息"], "en": "Mrs. Li is very good to Mr. Li; she often tells him to rest more after work."},
+ {"k": "choose", "g": "g_guo", "q": "A：我記得你今天有中文課，你＿＿嗎？ B：還沒，我上的是晚上的課。", "o": ["上過課了", "上課過了", "沒上過課"], "a": 0},
+ {"k": "choose", "g": "g_guo", "q": "A：你很不舒服吧？要不要去看醫生？ B：我＿＿，醫生給了我三天的藥。", "o": ["看過醫生了", "看醫生過了", "沒看過醫生"], "a": 0},
+ {"k": "choose", "g": "g_guo", "q": "媽媽：我今天晚上要跟朋友去吃飯，不能做晚飯了。 中明：媽，妳＿＿，妳忘記了嗎？", "o": ["說過了", "過說了", "說了過"], "a": 0},
+ {"k": "fix", "g": "g_guo", "o": ["我吃過早飯了。", "我沒吃過早飯了。", "我過吃早飯了。"], "a": 0},
  # 了 (completed)
  {"k": "choose", "g": "g_le_done", "q": "我昨天喝＿＿兩杯咖啡。", "o": ["了", "過", "的"], "a": 0},
  {"k": "choose", "g": "g_le_done", "q": "我已經學了四百多個中國字＿＿。", "o": ["了", "的", "過"], "a": 0},
@@ -344,6 +361,9 @@ DRILLS += [
 ]
 
 READING += [
+ {"text": "L12-6", "q": "他去過法國嗎？", "o": ["去過", "沒去過", "還沒決定"], "a": 0},
+ {"text": "L12-6", "q": "他學過印尼文嗎？", "o": ["學過一點兒", "沒學過", "說得很好"], "a": 0},
+ {"text": "L12-6", "q": "他當過記者嗎？", "o": ["沒有，他希望以後當記者", "當過，他是有名的記者", "當過，可是不喜歡"], "a": 0},
  {"text": "L11-0", "q": "友美現在在做什麼？", "o": ["寫卡片", "寫功課", "上網聊天"], "a": 0},
  {"text": "L11-0", "q": "友美跟新朋友是怎麼認識的？", "o": ["上網認識的", "在學校認識的", "在餐廳認識的"], "a": 0},
  {"text": "L11-0", "q": "他們差不多什麼時候聊天？", "o": ["每個晚上", "每個週末", "每天早上"], "a": 0},
